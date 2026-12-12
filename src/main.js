@@ -72,6 +72,11 @@ for (let i = 0; i <= 48; i++) {
 const filament = new THREE.Line(new THREE.BufferGeometry().setFromPoints(filamentPoints), filamentMat);
 bulb.add(filament);
 
+// The central concept is one solid piece: a single light fin, not a collection of parts.
+metalMan.visible = false;
+innerBulb.visible = false;
+filament.visible = false;
+
 // The light is visibly split at the center before it reaches the wheel.
 const splitter = new THREE.Mesh(
   new THREE.OctahedronGeometry(.17, 1),
@@ -142,11 +147,16 @@ wheelRim.rotation.x = Math.PI / 2;
 rotor.add(wheelRim);
 
 // A speculative transformed material: mirror-like, but not a claim of a real dimension portal.
-const mirrorMaterial = new THREE.MeshPhysicalMaterial({ color: 0x94efff, metalness: 1, roughness: .08, clearcoat: 1, clearcoatRoughness: .04, emissive: 0x0b5265, emissiveIntensity: 1.8 });
-const multidimensionalMirror = new THREE.Mesh(new THREE.IcosahedronGeometry(.29, 1), mirrorMaterial);
-multidimensionalMirror.scale.set(1.05, .72, 1.05);
+const mirrorMaterial = new THREE.MeshPhysicalMaterial({ color: 0xb7f7ff, metalness: 1, roughness: .07, clearcoat: 1, clearcoatRoughness: .04, emissive: 0x1599b4, emissiveIntensity: 2.4 });
+const finShape = new THREE.Shape();
+finShape.moveTo(-.08, -.58); finShape.lineTo(.12, -.2); finShape.lineTo(.29, .12); finShape.lineTo(.08, .58); finShape.lineTo(-.16, .27); finShape.lineTo(-.29, -.12); finShape.closePath();
+const finGeometry = new THREE.ExtrudeGeometry(finShape, { depth: .16, bevelEnabled: true, bevelSegments: 2, bevelSize: .025, bevelThickness: .025 });
+const multidimensionalMirror = new THREE.Mesh(finGeometry, mirrorMaterial);
 multidimensionalMirror.position.set(0, 1.83, .28);
+multidimensionalMirror.rotation.y = Math.PI / 2;
 bulb.add(multidimensionalMirror);
+const finGlow = new THREE.PointLight(0x50eaff, 4, 2.5);
+finGlow.position.set(0, 1.83, .3); bulb.add(finGlow);
 
 // Light-flow particles make the split beams behave visually like wind through the frisbee.
 const flow = new THREE.Group();

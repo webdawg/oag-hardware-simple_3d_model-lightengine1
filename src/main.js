@@ -105,6 +105,7 @@ const floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshSt
 floor.rotation.x = -Math.PI / 2; floor.position.y = -.12; scene.add(floor);
 
 let moving = false;
+let discAngularVelocity = 0;
 const angleSlider = document.querySelector('#fin-angle');
 const angleValue = document.querySelector('#fin-angle-value');
 angleSlider.addEventListener('input', () => {
@@ -170,13 +171,15 @@ function animate(now) {
   const delta = Math.min((now - previous) / 1000, .05);
   previous = now;
   if (moving && lightPower > 0) {
-    // More light units produce proportionally more angular velocity.
-    disc.rotation.y += delta * (lightPower / 100) * 8;
+    // One-way light units deliver forward impulses when they strike the fins.
+    // More units means more impulses, which increases angular velocity.
+    discAngularVelocity = Math.min(8, discAngularVelocity + delta * (lightPower / 100) * 4);
     fiberUnits.forEach(({ unit, phase }) => {
       const t = (now / 1000 * (.12 + lightPower / 500) + phase) % 1;
       unit.position.copy(fiberCurve.getPoint(t));
     });
     lightUnits.forEach(({ unit, phase, lane }) => {
+      // Every unit travels left-to-right; after the fin field it exits on a new path.
       const t = (now / 1000 * (.16 + lightPower / 420) + phase) % 1;
       if (t < .5) {
         unit.position.set(-1.02 + t * 2.04, 1.36 + lane + Math.sin(t * 18 + phase * 9) * .08, .48);
@@ -185,7 +188,10 @@ function animate(now) {
         unit.position.set(.02 + bounce * .92, 1.36 + lane + Math.sin(bounce * 11 + phase * 7) * (.16 + lane), .48);
       }
     });
+  } else {
+    discAngularVelocity = Math.max(0, discAngularVelocity - delta * 1.8);
   }
+  disc.rotation.y += discAngularVelocity * delta;
   controls.update();
   renderer.render(scene, camera);
 }

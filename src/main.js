@@ -152,9 +152,14 @@ const finShape = new THREE.Shape();
 finShape.moveTo(-.08, -.58); finShape.lineTo(.12, -.2); finShape.lineTo(.29, .12); finShape.lineTo(.08, .58); finShape.lineTo(-.16, .27); finShape.lineTo(-.29, -.12); finShape.closePath();
 const finGeometry = new THREE.ExtrudeGeometry(finShape, { depth: .16, bevelEnabled: true, bevelSegments: 2, bevelSize: .025, bevelThickness: .025 });
 const multidimensionalMirror = new THREE.Mesh(finGeometry, mirrorMaterial);
+// Face the user directly: the broad fin face is oriented toward the camera.
 multidimensionalMirror.position.set(0, 1.83, .28);
-multidimensionalMirror.rotation.y = Math.PI / 2;
 bulb.add(multidimensionalMirror);
+const finPin = new THREE.Mesh(new THREE.CylinderGeometry(.085, .11, .58, 32), metal);
+finPin.position.set(0, .98, .28);
+bulb.add(finPin);
+const pinTip = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .07, 32), glassRim);
+pinTip.position.set(0, 1.27, .28); bulb.add(pinTip);
 const finGlow = new THREE.PointLight(0x50eaff, 4, 2.5);
 finGlow.position.set(0, 1.83, .3); bulb.add(finGlow);
 

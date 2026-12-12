@@ -2,7 +2,7 @@
 
 A lightweight browser-based 3D concept model for an OAG hardware light engine: a transparent glass outer envelope with one solid, fin-shaped light core, a center splitter, light-flow particles, and a frisbee-like wheel with flat fins.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. In moving mode, split light flows through the frisbee like wind and drives its vertical-axis spin; static mode keeps the wheel and flow still. The transformed core is one solid piece shaped like a light fin. It remains stationary while the flat frisbee wheel spins; it is a speculative visual element, not evidence of another dimension or an established physical mechanism. The concept can be viewed in five roles: transmitter, receiver, generator, decoder, and encoder. These are interface-level concepts, not claims of a working communications or energy device.
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. In moving mode, split light flows through the frisbee like wind and drives its vertical-axis spin; static mode keeps the wheel and flow still. The transformed core is one solid piece shaped like a light fin, facing the user broadside and seated on the tip of a small cylindrical pin. It remains stationary while the flat frisbee wheel spins; it is a speculative visual element, not evidence of another dimension or an established physical mechanism. The concept can be viewed in five roles: transmitter, receiver, generator, decoder, and encoder. These are interface-level concepts, not claims of a working communications or energy device.
 
 ## Run locally
 

@@ -65,7 +65,7 @@ for (let i = 0; i < finCount; i++) {
   disc.add(fin); finMeshes.push({ fin, radial });
 }
 
-// Stylized light-flow units: they cross the disc, hit the fin field, and bounce outward.
+// Stylized laser streams stay parallel to the shaft and pass through the fin plane.
 const lightFlow = new THREE.Group();
 object.add(lightFlow);
 const lightUnits = [];
@@ -74,21 +74,21 @@ for (let i = 0; i < 72; i++) {
   lightFlow.add(unit); lightUnits.push({ unit, phase: i / 72, lane: (i % 9 - 4) * .07 });
 }
 
-// A hollow-core fiber enters the globe and delivers the conceptual light units.
+// A hollow-core fiber follows the shaft axis, delivering parallel laser streams.
 const fiberCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(-1.65, 2.35, .38),
-  new THREE.Vector3(-1.35, 2.2, .38),
-  new THREE.Vector3(-1.05, 1.75, .38),
-  new THREE.Vector3(-.45, 1.48, .38),
+  new THREE.Vector3(-.45, 2.75, .32),
+  new THREE.Vector3(-.45, 2.25, .32),
+  new THREE.Vector3(-.45, 1.75, .32),
+  new THREE.Vector3(-.45, 1.05, .32),
 ]);
 const fiber = new THREE.Mesh(new THREE.TubeGeometry(fiberCurve, 48, .07, 12, false), new THREE.MeshPhysicalMaterial({ color: 0x9cefff, transmission: .7, transparent: true, opacity: .42, roughness: .1 }));
-scene.add(fiber);
+object.add(fiber);
 const fiberCore = new THREE.Mesh(new THREE.TubeGeometry(fiberCurve, 48, .025, 8, false), new THREE.MeshBasicMaterial({ color: 0x72efff, transparent: true, opacity: .7 }));
-scene.add(fiberCore);
+object.add(fiberCore);
 const fiberUnits = [];
 for (let i = 0; i < 30; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.008, 6, 6), new THREE.MeshBasicMaterial({ color: 0xc0faff }));
-  scene.add(unit); fiberUnits.push({ unit, phase: i / 30 });
+  object.add(unit); fiberUnits.push({ unit, phase: i / 30 });
 }
 fiberUnits.forEach(({ unit, phase }) => unit.position.copy(fiberCurve.getPoint(phase)));
 
@@ -177,14 +177,9 @@ function animate(now) {
     unit.position.copy(fiberCurve.getPoint(t));
   });
   lightUnits.forEach(({ unit, phase, lane }) => {
-    // Each laser packet travels left-to-right, then exits on a new path.
+    // Every laser packet travels along the shaft axis, top-to-bottom, at all times.
     const t = (laserTime * (.2 + lightPower / 420) + phase) % 1;
-    if (t < .5) {
-      unit.position.set(-1.02 + t * 2.04, 1.36 + lane + Math.sin(t * 18 + phase * 9) * .08, .48);
-    } else {
-      const bounce = (t - .5) * 2;
-      unit.position.set(.02 + bounce * .92, 1.36 + lane + Math.sin(bounce * 11 + phase * 7) * (.16 + lane), .48);
-    }
+    unit.position.set(lane, 2.72 - t * 2.3, .32 + lane * .5);
   });
   if (moving && lightPower > 0) {
     // Only active laser power applies torque to the fins.

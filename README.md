@@ -1,6 +1,6 @@
 # OAG Hardware Simple 3D Model — Light Engine 1
 
-A minimal browser-based 3D art study: an upright glass globe containing a level solid metal disc with six adjustable turbine fins. The disc remains perpendicular to its vertical pin and spins on top like a top. The top is pulled 45° toward the viewer/fourth wall, opposite a pushed-away lean, with its post directed toward the ground. The model now uses always-on laser streams entering through a hollow-core fiber and traveling in one direction. The laser streams continue whether the disc is stopped or spinning. They strike the prominent outer fins and leave on different outbound paths; laser power applies torque, so more power produces faster spin. Each fin has adjustable radial angle and Z-axis curve/pitch.
+A minimal browser-based 3D art study: an upright glass globe containing a level solid metal disc with six adjustable turbine fins. The disc remains perpendicular to its vertical pin and spins on top like a top. The top is pulled 45° toward the viewer/fourth wall, opposite a pushed-away lean, with its post directed toward the ground. The model now uses always-on laser streams entering through a hollow-core fiber. For this concept, every stream stays parallel to the shaft that holds the dime-like disc, at all times, whether the disc is stopped or spinning. The streams pass through the fin plane; laser power applies torque, so more power produces faster spin. Each fin has adjustable radial angle and Z-axis curve/pitch.
 
 The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. The laser paths and fin impacts are an artistic visualization. The laser streams are always active; only their applied torque is adjustable. This is not a claim of a working communications, energy, or dimensional device. This is not a claim of a working communications, energy, or dimensional device.
 
@@ -23,6 +23,7 @@ Open <http://localhost:8080>.
 - Use the **Fin Z curve** slider to adjust the fins’ out-of-plane Z-axis pitch; it starts at 45°
 - Use the **Laser power / fin torque** slider to control fin torque; it starts at 0% (disc frozen), while the laser streams continue moving
 - The hollow-core fiber and bright moving units are a conceptual visualization; they are not established fundamental particles
+- Laser streams remain parallel to the shaft rather than changing direction
 - Use the **Disc** button to switch between moving and static
 - Orbit/zoom the model, then use **Set current view** to save that placement in this browser
 - Use **Reset view** to clear the saved placement and return to the default

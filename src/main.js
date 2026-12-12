@@ -4,7 +4,7 @@ import { OrbitControls } from 'https://unpkg.com/three@0.165.0/examples/jsm/cont
 const host = document.querySelector('#scene');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-camera.position.set(2.9, 1.9, 5.2);
+camera.position.set(0, 1.8, 5.2);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0x000000, 0);
@@ -68,7 +68,7 @@ modeButton.addEventListener('click', () => {
   modeValue.textContent = moving ? 'MOVING' : 'STATIC';
 });
 document.querySelector('#reset').addEventListener('click', () => {
-  camera.position.set(2.9, 1.9, 5.2);
+  camera.position.set(0, 1.8, 5.2);
   controls.target.set(0, 1.05, 0);
   controls.update();
 });

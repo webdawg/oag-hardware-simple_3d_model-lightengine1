@@ -92,7 +92,7 @@ for (let i = 0; i < finCount; i++) {
   lightFlow.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ribbonPath.getPoints(12)), streamRibbonMaterial));
 }
 // Hollow-core fiber is attached to both ends of every shaft-parallel stream.
-const fiberJacketMaterial = new THREE.MeshPhysicalMaterial({ color: 0x8eefff, transmission: .72, transparent: true, opacity: .42, roughness: .1, side: THREE.DoubleSide });
+const fiberJacketMaterial = new THREE.MeshBasicMaterial({ color: 0x8eefff, transparent: true, opacity: .38, wireframe: true, depthWrite: false });
 const fiberCoreMaterial = new THREE.MeshBasicMaterial({ color: 0x61eaff, transparent: true, opacity: .7 });
 function attachFiber(x, z, start, end) {
   const path = new THREE.LineCurve3(new THREE.Vector3(x, start, z), new THREE.Vector3(x, end, z));
@@ -121,7 +121,7 @@ const bounceUnits = [];
 for (let i = 0; i < 24; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.022, 7, 7), new THREE.MeshBasicMaterial({ color: 0xfff1a3, transparent: true, opacity: .96, depthTest: false }));
   unit.visible = false; object.add(unit);
-  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: escapeTargets[i % escapeTargets.length] });
+  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: escapeTargets[i % escapeTargets.length].clone().multiplyScalar(1.22) });
 }
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .95, depthTest: false }));

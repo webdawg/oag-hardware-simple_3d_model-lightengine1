@@ -68,7 +68,7 @@ for (let i = 0; i < finCount; i++) {
 const streamMaterial = new THREE.MeshBasicMaterial({ color: 0x55eaff, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false });
 for (let i = 0; i < finCount; i++) {
   const radial = i * Math.PI * 2 / finCount;
-  const stream = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 2.5, 12), streamMaterial);
+  const stream = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1.5, 12), streamMaterial);
   stream.position.set(Math.cos(radial) * .76, 1.36, Math.sin(radial) * .76);
   object.add(stream);
 }

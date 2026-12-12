@@ -80,7 +80,7 @@ const lightFlow = new THREE.Group();
 object.add(lightFlow);
 // Visible continuous ribbons make the matter-like flow readable over the fins.
 // Every ribbon is parallel to the shaft, one ribbon per fin.
-const streamRibbonMaterial = new THREE.MeshBasicMaterial({ color: 0x67efff, transparent: true, opacity: .82, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
+const streamRibbonMaterial = new THREE.MeshBasicMaterial({ color: 0x67efff, transparent: true, opacity: .82, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, wireframe: true });
 for (let i = 0; i < finCount; i++) {
   const radial = i * Math.PI * 2 / finCount;
   const x = Math.cos(radial) * .76;
@@ -90,6 +90,21 @@ for (let i = 0; i < finCount; i++) {
     new THREE.Vector3(x, 1.65, z), new THREE.Vector3(x, 2.18, z),
   ]);
   lightFlow.add(new THREE.Mesh(new THREE.TubeGeometry(ribbonPath, 32, .035, 8, false), streamRibbonMaterial));
+}
+// Hollow-core fiber is attached to both ends of every shaft-parallel stream.
+const fiberJacketMaterial = new THREE.MeshPhysicalMaterial({ color: 0x8eefff, transmission: .72, transparent: true, opacity: .42, roughness: .1, side: THREE.DoubleSide });
+const fiberCoreMaterial = new THREE.MeshBasicMaterial({ color: 0x61eaff, transparent: true, opacity: .7 });
+function attachFiber(x, z, start, end) {
+  const path = new THREE.LineCurve3(new THREE.Vector3(x, start, z), new THREE.Vector3(x, end, z));
+  object.add(new THREE.Mesh(new THREE.TubeGeometry(path, 20, .055, 10, false), fiberJacketMaterial));
+  object.add(new THREE.Mesh(new THREE.TubeGeometry(path, 20, .018, 8, false), fiberCoreMaterial));
+}
+for (let i = 0; i < finCount; i++) {
+  const radial = i * Math.PI * 2 / finCount;
+  const x = Math.cos(radial) * .76;
+  const z = Math.sin(radial) * .76;
+  attachFiber(x, z, .2, .58);
+  attachFiber(x, z, 2.18, 2.58);
 }
 const lightUnits = [];
 for (let i = 0; i < 72; i++) {
@@ -108,6 +123,9 @@ const fiber = new THREE.Mesh(new THREE.TubeGeometry(fiberCurve, 48, .07, 12, fal
 object.add(fiber);
 const fiberCore = new THREE.Mesh(new THREE.TubeGeometry(fiberCurve, 48, .025, 8, false), new THREE.MeshBasicMaterial({ color: 0x72efff, transparent: true, opacity: .7 }));
 object.add(fiberCore);
+// Replace the single prototype feed with the paired fiber attachments above.
+fiber.visible = false;
+fiberCore.visible = false;
 const fiberUnits = [];
 for (let i = 0; i < 30; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.008, 6, 6), new THREE.MeshBasicMaterial({ color: 0xc0faff }));

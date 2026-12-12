@@ -42,7 +42,7 @@ const coin = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .14, 96), discM
 coin.rotation.x = Math.PI / 2;
 disc.add(coin);
 const rim = new THREE.Mesh(new THREE.TorusGeometry(.62, .025, 12, 96), pinMaterial);
-rim.rotation.x = Math.PI / 2; disc.add(rim);
+disc.add(rim);
 // A single inset mark makes rotation readable without adding fins or mechanisms.
 const mark = new THREE.Mesh(new THREE.BoxGeometry(.08, .32, .012), new THREE.MeshBasicMaterial({ color: 0x79edff }));
 mark.position.set(.25, .13, .075); disc.add(mark);

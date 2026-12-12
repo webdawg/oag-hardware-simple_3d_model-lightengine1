@@ -182,6 +182,7 @@ const modeButton = document.querySelector('#mode');
 const modeValue = document.querySelector('#mode-value');
 let lightPower = 0;
 let dissipation = 3;
+let bounceInterval = 1;
 const spinSlider = document.querySelector('#spin-speed');
 const spinValue = document.querySelector('#spin-speed-value');
 spinSlider.addEventListener('input', () => {
@@ -195,6 +196,12 @@ const dissipationValue = document.querySelector('#dissipation-value');
 dissipationSlider.addEventListener('input', () => {
   dissipation = Number(dissipationSlider.value);
   dissipationValue.textContent = `${dissipation.toFixed(1)}s`;
+});
+const bounceSlider = document.querySelector('#bounce-interval');
+const bounceValue = document.querySelector('#bounce-interval-value');
+bounceSlider.addEventListener('input', () => {
+  bounceInterval = Number(bounceSlider.value);
+  bounceValue.textContent = `${bounceInterval.toFixed(1)}s`;
 });
 modeButton.addEventListener('click', () => {
   moving = !moving;
@@ -243,7 +250,7 @@ function animate(now) {
     particle.unit.visible = true;
     if (particle.state === 'stream') {
       particle.age += delta * (.45 + flowFactor * 1.8);
-      const t = Math.min(particle.age / .8, 1);
+      const t = Math.min(particle.age / bounceInterval, 1);
       const radial = particle.stream * Math.PI * 2 / finCount;
       particle.unit.position.set(Math.cos(radial) * .76, 2.18 - t * .82, Math.sin(radial) * .76);
       if (t >= 1) {
@@ -255,8 +262,9 @@ function animate(now) {
       particle.age += delta;
       if (particle.age >= dissipation) {
         particle.state = 'stream'; particle.age = 0; particle.unit.visible = true;
-      } else if (particle.escape && particle.age > .45) {
-        const t = Math.min((particle.age - .45) / Math.max(dissipation - .45, .1), 1);
+      } else if (particle.escape && particle.age > bounceInterval * .45) {
+        const escapeStart = bounceInterval * .45;
+        const t = Math.min((particle.age - escapeStart) / Math.max(dissipation - escapeStart, .1), 1);
         particle.unit.position.copy(particle.origin).lerp(particle.target, t);
       } else {
         const t = particle.age;

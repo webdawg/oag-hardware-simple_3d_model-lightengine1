@@ -23,6 +23,7 @@ Open <http://localhost:8080>.
 - Use the **Fin Z curve** slider to adjust the fins’ out-of-plane Z-axis pitch; it starts at 45°
 - Use the **Energy flow / fin torque** slider to add energy; more flow spins the Finned Light Rotor faster
 - Use the **Bounce dissipation** slider to control how long bounced energy remains inside; it starts at 3.0 seconds
+- Use the **Fin bounce interval** slider to tune how often an energy unit reaches a fin; it starts at one bounce per second
 - The hollow-core fiber and bright moving units are a conceptual visualization; they are not established fundamental particles
 - There is one stationary stream per fin; every stream remains parallel to the shaft rather than changing direction
 - Use the **Finned Light Rotor** button to switch between moving and static

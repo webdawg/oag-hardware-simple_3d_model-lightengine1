@@ -81,6 +81,7 @@ A later simulation can expose:
 - rotor inertia;
 - shaft friction and damping;
 - bounce dissipation lifetime (default visual value: 3 seconds);
+- fin-bounce interval (default visual value: one event per second);
 - probability of entering an escape fiber;
 - number and placement of hollow-core escape fibers;
 - energy loss per interaction;

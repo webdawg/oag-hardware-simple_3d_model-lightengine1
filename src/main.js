@@ -39,16 +39,16 @@ const pinFoot = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, .08, 32), pin
 pinFoot.position.set(0, -.06, 0); object.add(pinFoot);
 
 const disc = new THREE.Group();
-disc.position.set(0, 1.36, .28);
+disc.position.set(0, 1.36, 0);
 object.add(disc);
 const coin = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .14, 96), discMaterial);
-coin.rotation.x = Math.PI / 2;
+// The disc stays level: its axis is the same vertical axis as the pin.
 disc.add(coin);
 const rim = new THREE.Mesh(new THREE.TorusGeometry(.62, .025, 12, 96), pinMaterial);
 disc.add(rim);
 // A single inset mark makes rotation readable without adding fins or mechanisms.
-const mark = new THREE.Mesh(new THREE.BoxGeometry(.08, .32, .012), new THREE.MeshBasicMaterial({ color: 0x79edff }));
-mark.position.set(.25, .13, .075); disc.add(mark);
+const mark = new THREE.Mesh(new THREE.BoxGeometry(.08, .012, .32), new THREE.MeshBasicMaterial({ color: 0x79edff }));
+mark.position.set(.25, .075, 0); disc.add(mark);
 
 // Adjustable turbine fins sit outside the disc rim.
 const finMaterial = new THREE.MeshStandardMaterial({ color: 0x45636b, metalness: .88, roughness: .22, emissive: 0x07343e, emissiveIntensity: 1.2 });
@@ -59,8 +59,8 @@ let finZAngle = THREE.MathUtils.degToRad(45);
 for (let i = 0; i < finCount; i++) {
   const radial = i * Math.PI * 2 / finCount;
   const fin = new THREE.Mesh(new THREE.BoxGeometry(.3, .075, .045), finMaterial);
-  fin.position.set(Math.cos(radial) * .76, Math.sin(radial) * .76, .08);
-  fin.rotation.set(finZAngle, 0, radial + finAngle);
+  fin.position.set(Math.cos(radial) * .76, .08, Math.sin(radial) * .76);
+  fin.rotation.set(0, radial + finAngle, finZAngle);
   disc.add(fin); finMeshes.push({ fin, radial });
 }
 
@@ -109,14 +109,14 @@ const angleValue = document.querySelector('#fin-angle-value');
 angleSlider.addEventListener('input', () => {
   finAngle = THREE.MathUtils.degToRad(Number(angleSlider.value));
   angleValue.textContent = `${angleSlider.value}°`;
-  finMeshes.forEach(({ fin, radial }) => { fin.rotation.set(finZAngle, 0, radial + finAngle); });
+  finMeshes.forEach(({ fin, radial }) => { fin.rotation.set(0, radial + finAngle, finZAngle); });
 });
 const zAngleSlider = document.querySelector('#fin-z-angle');
 const zAngleValue = document.querySelector('#fin-z-angle-value');
 zAngleSlider.addEventListener('input', () => {
   finZAngle = THREE.MathUtils.degToRad(Number(zAngleSlider.value));
   zAngleValue.textContent = `${zAngleSlider.value}°`;
-  finMeshes.forEach(({ fin, radial }) => { fin.rotation.set(finZAngle, 0, radial + finAngle); });
+  finMeshes.forEach(({ fin, radial }) => { fin.rotation.set(0, radial + finAngle, finZAngle); });
 });
 const modeButton = document.querySelector('#mode');
 const modeValue = document.querySelector('#mode-value');
@@ -154,7 +154,7 @@ function animate(now) {
   previous = now;
   if (moving && lightPower > 0) {
     // More light units produce proportionally more angular velocity.
-    disc.rotation.z += delta * (lightPower / 100) * 8;
+    disc.rotation.y += delta * (lightPower / 100) * 8;
     fiberUnits.forEach(({ unit, phase }) => {
       const t = (now / 1000 * (.12 + lightPower / 500) + phase) % 1;
       unit.position.copy(fiberCurve.getPoint(t));

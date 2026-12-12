@@ -22,6 +22,10 @@ Open <http://localhost:8080>.
 - Use the **Mode** button to switch the rotor between moving and static
 - Use **Reset view** to restore the camera
 
+## Agent operating rules
+
+This repository includes the public [neoprompt universal rules](./NEOPROMPT-RULES.md), copied from <https://github.com/webdawg/neoprompt>. They guide evidence-based reasoning, authorization, verification, safety, and handoff when agents work on this project. System, developer, safety, and legal requirements remain higher priority.
+
 ## Founding principle
 
 > **We must escape the singularity, or it will consume us.**

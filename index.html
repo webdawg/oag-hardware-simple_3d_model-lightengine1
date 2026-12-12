@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OAG Light Engine 1</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OPEN AGENT GRAPH / HARDWARE CONCEPT</p>
+          <h1>Light Engine <span>01</span></h1>
+        </div>
+        <div class="badge"><i></i> CONCEPT MODEL</div>
+      </header>
+
+      <section class="viewport-panel">
+        <div id="scene" aria-label="Interactive 3D model of the OAG Light Engine"></div>
+        <div class="scene-label">OAG-HW-LE1<br /><small>REV 0.1 / VISUAL PROTOTYPE</small></div>
+        <div class="axis-label">Y<br /><span>↑</span></div>
+      </section>
+
+      <aside class="controls">
+        <div class="panel-heading"><span>01</span> MODEL CONTROLS</div>
+        <label for="intensity">LIGHT ENGINE <output id="intensity-value">75%</output></label>
+        <input id="intensity" type="range" min="0" max="100" value="75" />
+        <button id="reset" type="button">Reset view <span>↺</span></button>
+        <div class="legend">
+          <div><b class="dot blue"></b> Light engine</div>
+          <div><b class="dot amber"></b> Status indicator</div>
+          <div><b class="dot dark"></b> Enclosure / thermal shell</div>
+        </div>
+      </aside>
+
+      <footer>OAG HARDWARE / SIMPLE 3D MODEL / LIGHTENGINE1</footer>
+    </main>
+    <script type="importmap">
+      {"imports": {"three": "https://unpkg.com/three@0.165.0/build/three.module.js"}}
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -80,7 +80,7 @@ const lightFlow = new THREE.Group();
 object.add(lightFlow);
 // Visible continuous ribbons make the matter-like flow readable over the fins.
 // Every ribbon is parallel to the shaft, one ribbon per fin.
-const streamRibbonMaterial = new THREE.MeshBasicMaterial({ color: 0x67efff, transparent: true, opacity: .82, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, wireframe: true });
+const streamRibbonMaterial = new THREE.MeshBasicMaterial({ color: 0x67efff, transparent: true, opacity: .3, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, wireframe: true });
 for (let i = 0; i < finCount; i++) {
   const radial = i * Math.PI * 2 / finCount;
   const x = Math.cos(radial) * .76;
@@ -89,7 +89,7 @@ for (let i = 0; i < finCount; i++) {
     new THREE.Vector3(x, .58, z), new THREE.Vector3(x, 1.1, z),
     new THREE.Vector3(x, 1.65, z), new THREE.Vector3(x, 2.18, z),
   ]);
-  lightFlow.add(new THREE.Mesh(new THREE.TubeGeometry(ribbonPath, 32, .035, 8, false), streamRibbonMaterial));
+  lightFlow.add(new THREE.Mesh(new THREE.TubeGeometry(ribbonPath, 16, .025, 4, false), streamRibbonMaterial));
 }
 // Hollow-core fiber is attached to both ends of every shaft-parallel stream.
 const fiberJacketMaterial = new THREE.MeshPhysicalMaterial({ color: 0x8eefff, transmission: .72, transparent: true, opacity: .42, roughness: .1, side: THREE.DoubleSide });

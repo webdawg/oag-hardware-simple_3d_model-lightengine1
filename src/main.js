@@ -24,17 +24,19 @@ glow.position.set(0, 1.55, .3); scene.add(glow);
 
 // The entire object: one thin pin and one solid disc.
 const object = new THREE.Group();
+// Initial art pose: the complete unit leans 45°, with its support post directed toward the ground.
+object.rotation.z = THREE.MathUtils.degToRad(-45);
 scene.add(object);
 const pinMaterial = new THREE.MeshStandardMaterial({ color: 0x718086, metalness: .92, roughness: .2 });
 const discMaterial = new THREE.MeshPhysicalMaterial({
   color: 0xbcefff, metalness: 1, roughness: .1, clearcoat: 1,
   clearcoatRoughness: .04, emissive: 0x087b92, emissiveIntensity: 1.6,
 });
-// The pin runs away from the viewer, behind the disc, along the viewing axis.
+// The support post drops from the disc toward the ground.
 const pin = new THREE.Mesh(new THREE.CylinderGeometry(.075, .1, 1.35, 32), pinMaterial);
-pin.rotation.x = Math.PI / 2; pin.position.set(0, 1.36, -.42); object.add(pin);
+pin.position.set(0, .62, 0); object.add(pin);
 const pinFoot = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, .08, 32), pinMaterial);
-pinFoot.rotation.x = Math.PI / 2; pinFoot.position.set(0, 1.36, -1.1); object.add(pinFoot);
+pinFoot.position.set(0, -.06, 0); object.add(pinFoot);
 
 const disc = new THREE.Group();
 disc.position.set(0, 1.36, .28);
@@ -70,6 +72,24 @@ for (let i = 0; i < 18; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.018, 8, 8), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .9 }));
   lightFlow.add(unit); lightUnits.push({ unit, phase: i / 18, lane: (i % 5 - 2) * .12 });
 }
+
+// A hollow-core fiber enters the globe and delivers the conceptual light units.
+const fiberCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-1.65, 2.35, .38),
+  new THREE.Vector3(-1.35, 2.2, .38),
+  new THREE.Vector3(-1.05, 1.75, .38),
+  new THREE.Vector3(-.45, 1.48, .38),
+]);
+const fiber = new THREE.Mesh(new THREE.TubeGeometry(fiberCurve, 48, .07, 12, false), new THREE.MeshPhysicalMaterial({ color: 0x9cefff, transmission: .7, transparent: true, opacity: .42, roughness: .1 }));
+scene.add(fiber);
+const fiberCore = new THREE.Mesh(new THREE.TubeGeometry(fiberCurve, 48, .025, 8, false), new THREE.MeshBasicMaterial({ color: 0x72efff, transparent: true, opacity: .7 }));
+scene.add(fiberCore);
+const fiberUnits = [];
+for (let i = 0; i < 10; i++) {
+  const unit = new THREE.Mesh(new THREE.SphereGeometry(.026, 8, 8), new THREE.MeshBasicMaterial({ color: 0xc0faff }));
+  scene.add(unit); fiberUnits.push({ unit, phase: i / 10 });
+}
+fiberUnits.forEach(({ unit, phase }) => unit.position.copy(fiberCurve.getPoint(phase)));
 
 // The pin and disc sit inside a single glass globe.
 const globe = new THREE.Mesh(
@@ -135,6 +155,10 @@ function animate(now) {
   if (moving && lightPower > 0) {
     // More light units produce proportionally more angular velocity.
     disc.rotation.z += delta * (lightPower / 100) * 8;
+    fiberUnits.forEach(({ unit, phase }) => {
+      const t = (now / 1000 * (.12 + lightPower / 500) + phase) % 1;
+      unit.position.copy(fiberCurve.getPoint(t));
+    });
     lightUnits.forEach(({ unit, phase, lane }) => {
       const t = (now / 1000 * (.16 + lightPower / 420) + phase) % 1;
       if (t < .5) {

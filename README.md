@@ -1,8 +1,8 @@
 # OAG Hardware Simple 3D Model — Light Engine 1
 
-A minimal browser-based 3D art study: one solid metal disc spinning face-on, with six adjustable turbine fins mounted outside its rim. Stylized light-flow units cross the disc, bounce into different outbound paths, and drive the disc: more light flow produces faster spin. Each fin has adjustable radial angle and Z-axis curve/pitch, while its thin pin extends away behind it inside a glass globe.
+A minimal browser-based 3D art study: a glass globe tilted 45°, containing a face-on solid metal disc with six adjustable turbine fins and a post directed toward the ground. Stylized light-flow units enter through a hollow-core fiber, cross the disc, bounce into different outbound paths, and drive the disc: more light flow produces faster spin. Each fin has adjustable radial angle and Z-axis curve/pitch.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. The light units and bounce paths are an artistic visualization, not a literal claim about fundamental photon mechanics. This is not a claim of a working communications, energy, or dimensional device.
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. The light units and bounce paths are an artistic visualization—something photon-like, but intentionally undefined—not a literal claim about fundamental photon mechanics. This is not a claim of a working communications, energy, or dimensional device.
 
 ## Run locally
 
@@ -22,6 +22,7 @@ Open <http://localhost:8080>.
 - Use the **Turbine fin angle** slider to adjust the outer radial fin angle; it starts at 45°
 - Use the **Fin Z curve** slider to adjust the fins’ out-of-plane Z-axis pitch; it starts at 45°
 - Use the **Light flow units** slider to add light and control rotation; it starts at 0% (frozen), and higher light flow spins faster
+- The hollow-core fiber and bright moving units are a conceptual visualization; they are not established fundamental particles
 - Use the **Disc** button to switch between moving and static
 - Use **Reset view** to restore the camera
 

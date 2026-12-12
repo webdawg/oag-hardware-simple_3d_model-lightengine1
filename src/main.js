@@ -148,13 +148,20 @@ rotor.add(wheelRim);
 
 // A speculative transformed material: mirror-like, but not a claim of a real dimension portal.
 const mirrorMaterial = new THREE.MeshPhysicalMaterial({ color: 0xb7f7ff, metalness: 1, roughness: .07, clearcoat: 1, clearcoatRoughness: .04, emissive: 0x1599b4, emissiveIntensity: 2.4 });
-const finShape = new THREE.Shape();
-finShape.moveTo(-.08, -.58); finShape.lineTo(.12, -.2); finShape.lineTo(.29, .12); finShape.lineTo(.08, .58); finShape.lineTo(-.16, .27); finShape.lineTo(-.29, -.12); finShape.closePath();
-const finGeometry = new THREE.ExtrudeGeometry(finShape, { depth: .16, bevelEnabled: true, bevelSegments: 2, bevelSize: .025, bevelThickness: .025 });
-const multidimensionalMirror = new THREE.Mesh(finGeometry, mirrorMaterial);
-// Face the user directly: the broad fin face is oriented toward the camera.
-multidimensionalMirror.position.set(0, 1.83, .28);
+// A solid dime-like disc, facing the user, balanced on the pin.
+const multidimensionalMirror = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .12, 64), mirrorMaterial);
+multidimensionalMirror.rotation.x = Math.PI / 2;
+multidimensionalMirror.position.set(0, 1.65, .28);
 bulb.add(multidimensionalMirror);
+const coinEdge = new THREE.Mesh(new THREE.TorusGeometry(.42, .025, 10, 64), glassRim);
+coinEdge.rotation.x = Math.PI / 2; coinEdge.position.set(0, 1.65, .28); bulb.add(coinEdge);
+// Only a small sector of the rim carries turbine fins: roughly 10% of the edge.
+for (const angle of [-.22, .22]) {
+  const edgeFin = new THREE.Mesh(new THREE.BoxGeometry(.22, .035, .07), darkMetal);
+  edgeFin.position.set(Math.sin(angle) * .44, 1.65 + Math.cos(angle) * .44, .28);
+  edgeFin.rotation.z = -angle;
+  bulb.add(edgeFin);
+}
 const finPin = new THREE.Mesh(new THREE.CylinderGeometry(.085, .11, .58, 32), metal);
 finPin.position.set(0, .98, .28);
 bulb.add(finPin);

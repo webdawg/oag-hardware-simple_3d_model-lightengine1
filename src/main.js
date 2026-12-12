@@ -73,7 +73,6 @@ const filament = new THREE.Line(new THREE.BufferGeometry().setFromPoints(filamen
 bulb.add(filament);
 
 // The central concept is one solid piece: a single light fin, not a collection of parts.
-metalMan.visible = false;
 innerBulb.visible = false;
 filament.visible = false;
 
@@ -121,6 +120,7 @@ limb([-.13, 2.02, .04], [-.38, 1.76, .04]);
 limb([.13, 2.02, .04], [.38, 1.76, .04]);
 limb([-.09, 1.64, .04], [-.14, 1.28, .04]);
 limb([.09, 1.64, .04], [.14, 1.28, .04]);
+metalMan.visible = false;
 
 // A frisbee-like wheel: a flat disc spins around its vertical axle.
 const rotor = new THREE.Group();

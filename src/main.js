@@ -25,8 +25,10 @@ glow.position.set(0, 1.55, .3); scene.add(glow);
 
 // The entire object: one thin pin and one solid disc.
 const object = new THREE.Group();
-// Initial art pose: pull the top 45° toward the viewer, opposite the pushed-away direction.
-object.rotation.x = THREE.MathUtils.degToRad(45);
+// Initial art pose: pull the top 45° toward the viewer, pivoting around the globe center.
+const tilt = THREE.MathUtils.degToRad(45);
+object.rotation.x = tilt;
+object.position.set(0, 1.36 * (1 - Math.cos(tilt)), -1.36 * Math.sin(tilt));
 scene.add(object);
 const pinMaterial = new THREE.MeshStandardMaterial({ color: 0x718086, metalness: .92, roughness: .2 });
 const discMaterial = new THREE.MeshPhysicalMaterial({
@@ -73,11 +75,9 @@ for (let i = 0; i < finCount; i++) {
   object.add(stream);
 }
 
-// Stylized laser packets remain available as a conceptual detail, but the streams are stationary.
-
+// Tiny aerodynamic light units move across the fins like wind; the larger laser streams stay stationary.
 const lightFlow = new THREE.Group();
 object.add(lightFlow);
-lightFlow.visible = false;
 const lightUnits = [];
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.007, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .78 }));
@@ -188,9 +188,9 @@ function animate(now) {
     unit.position.copy(fiberCurve.getPoint(t));
   });
   lightUnits.forEach(({ unit, phase, lane }) => {
-    // Every laser packet travels along the shaft axis, top-to-bottom, at all times.
+    // Units travel one-way across the fin plane, like aerodynamic wind.
     const t = (laserTime * (.2 + lightPower / 420) + phase) % 1;
-    unit.position.set(lane, 2.72 - t * 2.3, .32 + lane * .5);
+    unit.position.set(-1.02 + t * 2.04, 1.36 + lane + Math.sin(t * 18 + phase * 9) * .08, .48);
   });
   if (moving && lightPower > 0) {
     // Only active laser power applies torque to the fins.

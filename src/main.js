@@ -4,7 +4,8 @@ import { OrbitControls } from 'https://unpkg.com/three@0.165.0/examples/jsm/cont
 const host = document.querySelector('#scene');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-camera.position.set(0, 1.8, 5.2);
+// Shared default captured from the operator's saved placement.
+camera.position.set(0.182121, -0.895422, 4.876952);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0x000000, 0);
@@ -149,7 +150,7 @@ document.querySelector('#set-view').addEventListener('click', () => {
   }));
 });
 document.querySelector('#reset').addEventListener('click', () => {
-  camera.position.set(0, 1.8, 5.2);
+  camera.position.set(0.182121, -0.895422, 4.876952);
   controls.target.set(0, 1.05, 0);
   controls.update();
   localStorage.removeItem('oag-lightengine-view');

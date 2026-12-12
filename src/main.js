@@ -72,7 +72,28 @@ for (let i = 0; i <= 48; i++) {
 const filament = new THREE.Line(new THREE.BufferGeometry().setFromPoints(filamentPoints), filamentMat);
 bulb.add(filament);
 
-// The "spinny thing": three dark rotor blades floating around the glowing bulb.
+// The light is visibly split at the center before it reaches the wheel.
+const splitter = new THREE.Mesh(
+  new THREE.OctahedronGeometry(.17, 1),
+  new THREE.MeshPhysicalMaterial({ color: 0xd9fbff, emissive: 0x4bdcff, emissiveIntensity: 3, transmission: .45, transparent: true, opacity: .9 })
+);
+splitter.position.set(0, 1.83, .08); bulb.add(splitter);
+const splitGlow = new THREE.PointLight(0x55e6ff, 3, 2.4);
+splitGlow.position.copy(splitter.position); bulb.add(splitGlow);
+function lightPath(from, to) {
+  const direction = new THREE.Vector3().subVectors(to, from);
+  const beam = new THREE.Mesh(
+    new THREE.CylinderGeometry(.045, .12, direction.length(), 16, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0x59e8ff, transparent: true, opacity: .34, blending: THREE.AdditiveBlending, depthWrite: false })
+  );
+  beam.position.copy(from).add(direction.multiplyScalar(.5));
+  beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
+  bulb.add(beam);
+}
+lightPath(new THREE.Vector3(0, 1.83, .08), new THREE.Vector3(-.98, 1.83, .08));
+lightPath(new THREE.Vector3(0, 1.83, .08), new THREE.Vector3(.98, 1.83, .08));
+
+// The "spinny thing": a wheel floating around the split light paths.
 const rotor = new THREE.Group();
 rotor.position.y = 1.83;
 bulb.add(rotor);
@@ -89,6 +110,8 @@ for (let i = 0; i < 3; i++) {
 }
 const rotorHub = new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 12), metal);
 rotor.add(rotorHub);
+const wheelRim = new THREE.Mesh(new THREE.TorusGeometry(.88, .035, 12, 64), new THREE.MeshStandardMaterial({ color: 0x4e727a, emissive: 0x0b809c, emissiveIntensity: 1.2, metalness: .7, roughness: .25 }));
+rotor.add(wheelRim);
 
 // A simple presentation plinth and soft shadow.
 const floor = new THREE.Mesh(new THREE.CircleGeometry(3.5, 64), new THREE.MeshStandardMaterial({ color: 0x081014, roughness: .9 }));

@@ -1,8 +1,8 @@
 # OAG Hardware Simple 3D Model — Light Engine 1
 
-A lightweight browser-based 3D concept model for an OAG hardware light engine: a transparent glass bulb with a glowing inner bulb, looping filament, and a three-blade rotor suspended inside.
+A lightweight browser-based 3D concept model for an OAG hardware light engine: a transparent glass bulb with a glowing inner bulb, looping filament, a center splitter, two visible split-light paths, and a wheel suspended inside.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The rotor and model can be switched between moving and static modes.
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. In moving mode, the split light drives the wheel; in static mode, the wheel remains still for inspection.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Open <http://localhost:8080>.
 - Drag to orbit
 - Scroll to zoom
 - Right-drag to pan
-- Use the **Mode** button to switch the rotor between moving and static
+- Use the **Wheel** button to switch the wheel between moving and static
 - Use **Reset view** to restore the camera
 
 ## Agent operating rules

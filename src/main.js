@@ -112,7 +112,7 @@ const escapeTargets = [
   new THREE.Vector3(-1.02, .55, .2), new THREE.Vector3(1.02, .62, .2),
 ];
 for (const target of escapeTargets) {
-  const path = new THREE.LineCurve3(new THREE.Vector3(0, 1.36, 0), target.clone().multiplyScalar(1.22));
+  const path = new THREE.LineCurve3(new THREE.Vector3(0, 1.36, 0), target.clone().multiplyScalar(1.6));
   object.add(new THREE.Mesh(new THREE.TubeGeometry(path, 24, .045, 8, false), fiberJacketMaterial));
   object.add(new THREE.Mesh(new THREE.TubeGeometry(path, 24, .014, 6, false), fiberCoreMaterial));
 }
@@ -121,7 +121,7 @@ const bounceUnits = [];
 for (let i = 0; i < 24; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.022, 7, 7), new THREE.MeshBasicMaterial({ color: 0xfff1a3, transparent: true, opacity: .96, depthTest: false }));
   unit.visible = false; object.add(unit);
-  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: escapeTargets[i % escapeTargets.length].clone().multiplyScalar(1.22) });
+  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: escapeTargets[i % escapeTargets.length].clone().multiplyScalar(1.6) });
 }
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .95, depthTest: false }));

@@ -52,14 +52,14 @@ const mark = new THREE.Mesh(new THREE.BoxGeometry(.08, .012, .32), new THREE.Mes
 mark.position.set(.25, .075, 0); disc.add(mark);
 
 // Adjustable turbine fins sit outside the disc rim.
-const finMaterial = new THREE.MeshStandardMaterial({ color: 0x45636b, metalness: .88, roughness: .22, emissive: 0x07343e, emissiveIntensity: 1.2 });
+const finMaterial = new THREE.MeshStandardMaterial({ color: 0x83aeb5, metalness: .9, roughness: .18, emissive: 0x0b778d, emissiveIntensity: 2.2 });
 const finMeshes = [];
 const finCount = 6;
 let finAngle = THREE.MathUtils.degToRad(45);
 let finZAngle = THREE.MathUtils.degToRad(45);
 for (let i = 0; i < finCount; i++) {
   const radial = i * Math.PI * 2 / finCount;
-  const fin = new THREE.Mesh(new THREE.BoxGeometry(.3, .075, .045), finMaterial);
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(.42, .12, .065), finMaterial);
   fin.position.set(Math.cos(radial) * .76, .08, Math.sin(radial) * .76);
   fin.rotation.set(0, radial + finAngle, finZAngle);
   disc.add(fin); finMeshes.push({ fin, radial });
@@ -69,9 +69,9 @@ for (let i = 0; i < finCount; i++) {
 const lightFlow = new THREE.Group();
 object.add(lightFlow);
 const lightUnits = [];
-for (let i = 0; i < 18; i++) {
-  const unit = new THREE.Mesh(new THREE.SphereGeometry(.018, 8, 8), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .9 }));
-  lightFlow.add(unit); lightUnits.push({ unit, phase: i / 18, lane: (i % 5 - 2) * .12 });
+for (let i = 0; i < 72; i++) {
+  const unit = new THREE.Mesh(new THREE.SphereGeometry(.007, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .78 }));
+  lightFlow.add(unit); lightUnits.push({ unit, phase: i / 72, lane: (i % 9 - 4) * .07 });
 }
 
 // A hollow-core fiber enters the globe and delivers the conceptual light units.
@@ -86,9 +86,9 @@ scene.add(fiber);
 const fiberCore = new THREE.Mesh(new THREE.TubeGeometry(fiberCurve, 48, .025, 8, false), new THREE.MeshBasicMaterial({ color: 0x72efff, transparent: true, opacity: .7 }));
 scene.add(fiberCore);
 const fiberUnits = [];
-for (let i = 0; i < 10; i++) {
-  const unit = new THREE.Mesh(new THREE.SphereGeometry(.026, 8, 8), new THREE.MeshBasicMaterial({ color: 0xc0faff }));
-  scene.add(unit); fiberUnits.push({ unit, phase: i / 10 });
+for (let i = 0; i < 30; i++) {
+  const unit = new THREE.Mesh(new THREE.SphereGeometry(.008, 6, 6), new THREE.MeshBasicMaterial({ color: 0xc0faff }));
+  scene.add(unit); fiberUnits.push({ unit, phase: i / 30 });
 }
 fiberUnits.forEach(({ unit, phase }) => unit.position.copy(fiberCurve.getPoint(phase)));
 

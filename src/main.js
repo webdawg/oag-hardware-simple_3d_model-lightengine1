@@ -91,6 +91,15 @@ zAngleSlider.addEventListener('input', () => {
 });
 const modeButton = document.querySelector('#mode');
 const modeValue = document.querySelector('#mode-value');
+let spinSpeed = 0;
+const spinSlider = document.querySelector('#spin-speed');
+const spinValue = document.querySelector('#spin-speed-value');
+spinSlider.addEventListener('input', () => {
+  spinSpeed = Number(spinSlider.value);
+  spinValue.textContent = `${spinSpeed}%`;
+  moving = spinSpeed > 0;
+  modeValue.textContent = moving ? 'MOVING' : 'STATIC';
+});
 modeButton.addEventListener('click', () => {
   moving = !moving;
   modeValue.textContent = moving ? 'MOVING' : 'STATIC';
@@ -114,7 +123,7 @@ function animate(now) {
   requestAnimationFrame(animate);
   const delta = Math.min((now - previous) / 1000, .05);
   previous = now;
-  if (moving) disc.rotation.z += delta * 3;
+  if (moving && spinSpeed > 0) disc.rotation.z += delta * (spinSpeed / 100) * 8;
   controls.update();
   renderer.render(scene, camera);
 }

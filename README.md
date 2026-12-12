@@ -21,6 +21,7 @@ Open <http://localhost:8080>.
 - Right-drag to pan
 - Use the **Turbine fin angle** slider to adjust the outer radial fin angle; it starts at 45°
 - Use the **Fin Z curve** slider to adjust the fins’ out-of-plane Z-axis pitch; it starts at 45°
+- Use the **Disc spin speed** slider to start and control rotation; it starts at 0% (frozen)
 - Use the **Disc** button to switch between moving and static
 - Use **Reset view** to restore the camera
 

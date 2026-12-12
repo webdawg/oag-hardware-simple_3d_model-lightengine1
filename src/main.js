@@ -121,7 +121,7 @@ for (const target of escapeTargets) {
 const lightUnits = [];
 const bounceUnits = [];
 for (let i = 0; i < 24; i++) {
-  const unit = new THREE.Mesh(new THREE.SphereGeometry(.022, 7, 7), new THREE.MeshBasicMaterial({ color: 0xfff1a3, transparent: true, opacity: .96, depthTest: false }));
+  const unit = new THREE.Mesh(new THREE.SphereGeometry(.012, 7, 7), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .9, depthTest: false }));
   unit.visible = false; object.add(unit);
   bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: outputEndpoints[i % outputEndpoints.length].clone() });
 }
@@ -269,8 +269,8 @@ function animate(now) {
       particle.age += delta * (.45 + visualFlow * 1.8);
       const t = Math.min(particle.age / bounceInterval, 1);
       const radial = particle.stream * Math.PI * 2 / finCount;
-      const jitterX = Math.sin(laserTime * 17 + index * 1.7) * .026;
-      const jitterZ = Math.cos(laserTime * 13 + index * 2.1) * .026;
+      const jitterX = Math.sin(laserTime * 17 + index * 1.7) * .006;
+      const jitterZ = Math.cos(laserTime * 13 + index * 2.1) * .006;
       particle.unit.position.set(Math.cos(radial) * .76 + jitterX, 2.18 - t * .82, Math.sin(radial) * .76 + jitterZ);
       if (t >= 1) {
         particle.state = 'bounce'; particle.age = 0;
@@ -286,15 +286,15 @@ function animate(now) {
         const t = Math.min((particle.age - escapeStart) / Math.max(dissipation - escapeStart, .1), 1);
         // Once released, the unit is constrained to the exact center-to-port fiber path.
         particle.unit.position.copy(globeCenterLocal).lerp(particle.target, t);
-        particle.unit.position.x += Math.sin(laserTime * 19 + index) * .018;
-        particle.unit.position.z += Math.cos(laserTime * 15 + index * 1.4) * .018;
+        particle.unit.position.x += Math.sin(laserTime * 19 + index) * .006;
+        particle.unit.position.z += Math.cos(laserTime * 15 + index * 1.4) * .006;
         if (t >= 1) { particle.state = 'stream'; particle.age = 0; }
       } else {
         const t = particle.age;
         particle.unit.position.set(
-          particle.origin.x + particle.velocity.x * t + Math.sin(laserTime * 23 + index) * .03,
-          particle.origin.y + particle.velocity.y * t - .045 * t * t + Math.cos(laserTime * 18 + index) * .025,
-          particle.origin.z + particle.velocity.z * t + Math.sin(laserTime * 20 + index * 1.3) * .03,
+          particle.origin.x + particle.velocity.x * t + Math.sin(laserTime * 23 + index) * .01,
+          particle.origin.y + particle.velocity.y * t - .045 * t * t + Math.cos(laserTime * 18 + index) * .008,
+          particle.origin.z + particle.velocity.z * t + Math.sin(laserTime * 20 + index * 1.3) * .01,
         );
       }
     }
@@ -307,7 +307,7 @@ function animate(now) {
     // Units travel one-way along the shaft, over each corresponding fin.
     const t = (laserTime * (.2 + lightPower / 420) + phase) % 1;
     const radial = stream * Math.PI * 2 / finCount;
-    unit.position.set(Math.cos(radial) * .76 + Math.sin(laserTime * 16 + phase * 10) * .018, 2.18 - t * 1.6 + Math.cos(laserTime * 14 + phase * 8) * .02, Math.sin(radial) * .76 + Math.sin(laserTime * 12 + phase * 9) * .018);
+    unit.position.set(Math.cos(radial) * .76 + Math.sin(laserTime * 16 + phase * 10) * .006, 2.18 - t * 1.6 + Math.cos(laserTime * 14 + phase * 8) * .006, Math.sin(radial) * .76 + Math.sin(laserTime * 12 + phase * 9) * .006);
   });
   if (moving && lightPower > 0) {
     // Only active laser power applies torque to the fins.

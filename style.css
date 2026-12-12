@@ -15,6 +15,7 @@ h1 { font: 800 clamp(28px, 5vw, 64px)/.9 'Syne', sans-serif; letter-spacing: -.0
 .controls { border-left: 1px solid var(--line); padding: 12px 0 0 25px; } .panel-heading { padding-bottom: 34px; } .panel-heading span { color: var(--cyan); margin-right: 12px; }
 label { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .08em; color: #b8c8ce; } output { color: var(--cyan); }
 input { width: 100%; margin: 18px 0 38px; accent-color: var(--cyan); }
+button + button { margin-top: 10px; }
 button { width: 100%; color: var(--ink); background: transparent; border: 1px solid #40535b; padding: 13px; text-align: left; font: inherit; font-size: 11px; cursor: pointer; } button:hover { border-color: var(--cyan); color: var(--cyan); } button span { float: right; font-size: 17px; }
 .legend { border-top: 1px solid var(--line); margin-top: 45px; padding-top: 18px; color: var(--muted); font-size: 9px; line-height: 2.8; } .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; } .blue { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); } .amber { background: var(--amber); } .dark { background: #394950; }
 footer { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 15px; }

@@ -3,66 +3,131 @@ import { OrbitControls } from 'https://unpkg.com/three@0.165.0/examples/jsm/cont
 
 const host = document.querySelector('#scene');
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-camera.position.set(4.4, 3.2, 5.2);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(3.9, 2.7, 5.4);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
 host.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.target.set(0, 0.65, 0);
-controls.minDistance = 3;
-controls.maxDistance = 9;
+controls.target.set(0, 1.15, 0);
+controls.minDistance = 2.8;
+controls.maxDistance = 8;
 
-scene.add(new THREE.HemisphereLight(0x9ddfff, 0x111519, 2.1));
-const key = new THREE.DirectionalLight(0xe8f8ff, 3.2);
-key.position.set(4, 7, 5); key.castShadow = true; scene.add(key);
-const rim = new THREE.PointLight(0x28bfe6, 8, 8); rim.position.set(-3, 2, -2); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xa9e9ff, 0x10151a, 2.2));
+const key = new THREE.DirectionalLight(0xffffff, 3.4);
+key.position.set(4, 6, 4);
+scene.add(key);
+const blueLight = new THREE.PointLight(0x35d8ff, 7, 5);
+blueLight.position.set(-2, 2.1, 1.5);
+scene.add(blueLight);
 
-const hardware = new THREE.Group();
-scene.add(hardware);
-const shell = new THREE.MeshStandardMaterial({ color: 0x202b30, roughness: .58, metalness: .65 });
-const edge = new THREE.MeshStandardMaterial({ color: 0x52656b, roughness: .36, metalness: .82 });
-const black = new THREE.MeshStandardMaterial({ color: 0x080d0f, roughness: .32, metalness: .35 });
-const cyan = new THREE.MeshStandardMaterial({ color: 0x5de1ff, emissive: 0x25b9e3, emissiveIntensity: 3.5, metalness: .2, roughness: .25 });
-const amber = new THREE.MeshStandardMaterial({ color: 0xffb65b, emissive: 0xff6500, emissiveIntensity: 2.5 });
+const model = new THREE.Group();
+scene.add(model);
+const bulb = new THREE.Group();
+model.add(bulb);
 
-function box(size, material, position, bevel = 0) {
-  const geometry = new THREE.BoxGeometry(...size);
-  if (bevel) { /* Keep the concept model portable without a geometry dependency. */ }
-  const mesh = new THREE.Mesh(geometry, material); mesh.position.set(...position); mesh.castShadow = true; mesh.receiveShadow = true; hardware.add(mesh); return mesh;
+const glass = new THREE.MeshPhysicalMaterial({
+  color: 0xbcefff, transmission: 0.88, opacity: 0.27, transparent: true,
+  roughness: 0.08, metalness: 0.02, ior: 1.45, thickness: 0.18,
+  side: THREE.DoubleSide,
+});
+const glassRim = new THREE.MeshStandardMaterial({ color: 0x8bc7d5, transparent: true, opacity: .62, metalness: .5, roughness: .18 });
+const metal = new THREE.MeshStandardMaterial({ color: 0x77858a, metalness: .86, roughness: .23 });
+const darkMetal = new THREE.MeshStandardMaterial({ color: 0x192328, metalness: .75, roughness: .28 });
+const warm = new THREE.MeshStandardMaterial({ color: 0xffc263, emissive: 0xff5c08, emissiveIntensity: 4.2, roughness: .25 });
+const filamentMat = new THREE.LineBasicMaterial({ color: 0xffd18a, transparent: true, opacity: .95 });
+
+// A classic glass envelope, neck, and screw base.
+const envelope = new THREE.Mesh(new THREE.SphereGeometry(1.23, 64, 40), glass);
+envelope.scale.set(1, 1.12, 1); envelope.position.y = 2.03; bulb.add(envelope);
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(.36, .47, .62, 48), glass);
+neck.position.y = .73; bulb.add(neck);
+for (let i = 0; i < 5; i++) {
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.51, .055, 12, 48), glassRim);
+  ring.position.y = .42 + i * .14; bulb.add(ring);
 }
-box([2.8, 1.55, 2.15], shell, [0, .72, 0]);
-box([2.94, .08, 2.25], edge, [0, 1.53, 0]);
-box([2.94, .08, 2.25], edge, [0, -.08, 0]);
-box([2.48, .06, 1.75], black, [0, 1.59, 0]);
+const base = new THREE.Mesh(new THREE.CylinderGeometry(.56, .65, .72, 48), metal);
+base.position.y = .02; bulb.add(base);
+for (let i = 0; i < 4; i++) {
+  const thread = new THREE.Mesh(new THREE.TorusGeometry(.59, .045, 10, 48), darkMetal);
+  thread.position.y = -.24 + i * .16; bulb.add(thread);
+}
+const baseCap = new THREE.Mesh(new THREE.CylinderGeometry(.49, .55, .08, 48), darkMetal);
+baseCap.position.y = -.38; bulb.add(baseCap);
 
-// Top light engine: layered discs and a glowing lens.
-const disc = new THREE.Mesh(new THREE.CylinderGeometry(.68, .68, .12, 48), edge); disc.rotation.x = Math.PI / 2; disc.position.set(0, 1.68, 0); hardware.add(disc);
-const lens = new THREE.Mesh(new THREE.CylinderGeometry(.51, .51, .14, 48), cyan); lens.rotation.x = Math.PI / 2; lens.position.set(0, 1.76, 0); hardware.add(lens);
-const halo = new THREE.PointLight(0x31d9ff, 5, 3); halo.position.set(0, 1.75, 0); hardware.add(halo);
+// Glowing bulb and a looping filament inside the glass.
+const innerBulb = new THREE.Mesh(new THREE.SphereGeometry(.39, 32, 20), warm);
+innerBulb.scale.set(.75, 1.22, .75); innerBulb.position.y = 1.84; bulb.add(innerBulb);
+const glow = new THREE.PointLight(0xff9b32, 8, 3.8); glow.position.set(0, 1.85, 0); bulb.add(glow);
+const filamentPoints = [];
+for (let i = 0; i <= 48; i++) {
+  const t = i / 48;
+  const y = 1.2 + t * 1.18;
+  const x = .27 * Math.sin(t * Math.PI * 4);
+  filamentPoints.push(new THREE.Vector3(x, y, 0));
+}
+const filament = new THREE.Line(new THREE.BufferGeometry().setFromPoints(filamentPoints), filamentMat);
+bulb.add(filament);
 
-// Front panel, status light, and I/O ports.
-box([1.7, .72, .055], black, [0, .62, 1.105]);
-const status = new THREE.Mesh(new THREE.SphereGeometry(.075, 20, 12), amber); status.position.set(.72, .83, 1.15); hardware.add(status);
-for (let i = -1; i <= 1; i++) box([.28, .16, .08], edge, [i * .42, .58, 1.16]);
-for (let i = -1; i <= 1; i++) box([.24, .14, .1], black, [i * .38, .22, 1.15]);
-// Side ventilation slots.
-for (let i = -2; i <= 2; i++) { box([.055, .1, 1.15], black, [-1.43, .48 + i * .18, 0]); box([.055, .1, 1.15], black, [1.43, .48 + i * .18, 0]); }
+// The "spinny thing": three dark rotor blades floating around the glowing bulb.
+const rotor = new THREE.Group();
+rotor.position.y = 1.83;
+bulb.add(rotor);
+const axle = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 1.3, 16), darkMetal);
+axle.rotation.z = Math.PI / 2; rotor.add(axle);
+for (let i = 0; i < 3; i++) {
+  const blade = new THREE.Group();
+  blade.rotation.z = i * (Math.PI * 2 / 3);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(.72, .035, .055), darkMetal);
+  arm.position.x = .36; blade.add(arm);
+  const paddle = new THREE.Mesh(new THREE.CapsuleGeometry(.13, .29, 8, 16), darkMetal);
+  paddle.scale.set(.6, 1.5, .28); paddle.position.set(.7, .05, 0); paddle.rotation.z = -.35; blade.add(paddle);
+  rotor.add(blade);
+}
+const rotorHub = new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 12), metal);
+rotor.add(rotorHub);
 
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x070b0d, roughness: 1 }));
-floor.rotation.x = -Math.PI / 2; floor.position.y = -.14; floor.receiveShadow = true; scene.add(floor);
+// A simple presentation plinth and soft shadow.
+const floor = new THREE.Mesh(new THREE.CircleGeometry(3.5, 64), new THREE.MeshStandardMaterial({ color: 0x081014, roughness: .9 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -.45; floor.receiveShadow = true; scene.add(floor);
+const halo = new THREE.Mesh(new THREE.RingGeometry(1.35, 1.75, 64), new THREE.MeshBasicMaterial({ color: 0x1b9ab5, transparent: true, opacity: .13, side: THREE.DoubleSide }));
+halo.rotation.x = -Math.PI / 2; halo.position.y = -.43; scene.add(halo);
 
-const intensity = document.querySelector('#intensity');
-const value = document.querySelector('#intensity-value');
-function setIntensity(raw) { const n = Number(raw); value.textContent = `${n}%`; halo.intensity = n / 15; rim.intensity = n / 16; cyan.emissiveIntensity = .5 + n / 22; }
-intensity.addEventListener('input', e => setIntensity(e.target.value));
-document.querySelector('#reset').addEventListener('click', () => { camera.position.set(4.4, 3.2, 5.2); controls.target.set(0, .65, 0); controls.update(); });
+let moving = true;
+const modeButton = document.querySelector('#mode');
+const modeValue = document.querySelector('#mode-value');
+modeButton.addEventListener('click', () => {
+  moving = !moving;
+  modeValue.textContent = moving ? 'MOVING' : 'STATIC';
+});
+document.querySelector('#reset').addEventListener('click', () => {
+  camera.position.set(3.9, 2.7, 5.4);
+  controls.target.set(0, 1.15, 0);
+  controls.update();
+});
 
-function resize() { const { width, height } = host.getBoundingClientRect(); renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); }
-new ResizeObserver(resize).observe(host); resize();
-function animate() { requestAnimationFrame(animate); hardware.rotation.y += .0015; controls.update(); renderer.render(scene, camera); }
-animate();
+function resize() {
+  const { width, height } = host.getBoundingClientRect();
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+resize();
+let previous = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const delta = Math.min((now - previous) / 1000, .05);
+  previous = now;
+  if (moving) {
+    rotor.rotation.y += delta * 3.5;
+    rotor.rotation.x += delta * .65;
+    model.rotation.y += delta * .12;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate(previous);

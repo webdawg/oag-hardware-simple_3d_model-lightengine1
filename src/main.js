@@ -120,6 +120,20 @@ const halo = new THREE.Mesh(new THREE.RingGeometry(1.35, 1.75, 64), new THREE.Me
 halo.rotation.x = -Math.PI / 2; halo.position.y = -.43; scene.add(halo);
 
 let moving = true;
+let role = 'transmitter';
+const roleDescriptions = {
+  transmitter: 'Sends a modulated light signal through the hollow core.',
+  receiver: 'Accepts incoming light and converts it into wheel motion.',
+  generator: 'Uses wheel motion as a conceptual source of generated light.',
+  decoder: 'Reads split-light timing and maps it to a decoded signal.',
+  encoder: 'Maps information onto the intensity and timing of the light.',
+};
+const roleSelect = document.querySelector('#role');
+const roleDescription = document.querySelector('#role-description');
+roleSelect.addEventListener('change', () => {
+  role = roleSelect.value;
+  roleDescription.textContent = roleDescriptions[role];
+});
 const modeButton = document.querySelector('#mode');
 const modeValue = document.querySelector('#mode-value');
 modeButton.addEventListener('click', () => {
@@ -146,7 +160,8 @@ function animate(now) {
   const delta = Math.min((now - previous) / 1000, .05);
   previous = now;
   if (moving) {
-    rotor.rotation.y += delta * 3.5;
+    const roleSpeed = { transmitter: 3.5, receiver: 2.2, generator: 4.6, decoder: 1.5, encoder: 2.9 }[role];
+    rotor.rotation.y += delta * roleSpeed;
     rotor.rotation.x += delta * .65;
     model.rotation.y += delta * .12;
   }

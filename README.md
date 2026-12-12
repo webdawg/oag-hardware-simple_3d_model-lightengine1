@@ -2,7 +2,7 @@
 
 A lightweight browser-based 3D concept model for an OAG hardware light engine: a transparent glass bulb with a glowing inner bulb, looping filament, a center splitter, two visible split-light paths, and a wheel suspended inside.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. In moving mode, the split light drives the wheel; in static mode, the wheel remains still for inspection.
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. In moving mode, the split light drives the wheel; in static mode, the wheel remains still for inspection. The concept can be viewed in five roles: transmitter, receiver, generator, decoder, and encoder. These are interface-level concepts, not claims of a working communications or energy device.
 
 ## Run locally
 
@@ -20,6 +20,7 @@ Open <http://localhost:8080>.
 - Scroll to zoom
 - Right-drag to pan
 - Use the **Wheel** button to switch the wheel between moving and static
+- Select an **Engine role** to view the transmitter, receiver, generator, decoder, or encoder concept
 - Use **Reset view** to restore the camera
 
 ## Agent operating rules

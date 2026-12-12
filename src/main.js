@@ -269,7 +269,9 @@ function animate(now) {
       particle.age += delta * (.45 + visualFlow * 1.8);
       const t = Math.min(particle.age / bounceInterval, 1);
       const radial = particle.stream * Math.PI * 2 / finCount;
-      particle.unit.position.set(Math.cos(radial) * .76, 2.18 - t * .82, Math.sin(radial) * .76);
+      const jitterX = Math.sin(laserTime * 17 + index * 1.7) * .026;
+      const jitterZ = Math.cos(laserTime * 13 + index * 2.1) * .026;
+      particle.unit.position.set(Math.cos(radial) * .76 + jitterX, 2.18 - t * .82, Math.sin(radial) * .76 + jitterZ);
       if (t >= 1) {
         particle.state = 'bounce'; particle.age = 0;
         particle.origin.copy(particle.unit.position);
@@ -284,13 +286,15 @@ function animate(now) {
         const t = Math.min((particle.age - escapeStart) / Math.max(dissipation - escapeStart, .1), 1);
         // Once released, the unit is constrained to the exact center-to-port fiber path.
         particle.unit.position.copy(globeCenterLocal).lerp(particle.target, t);
+        particle.unit.position.x += Math.sin(laserTime * 19 + index) * .018;
+        particle.unit.position.z += Math.cos(laserTime * 15 + index * 1.4) * .018;
         if (t >= 1) { particle.state = 'stream'; particle.age = 0; }
       } else {
         const t = particle.age;
         particle.unit.position.set(
-          particle.origin.x + particle.velocity.x * t,
-          particle.origin.y + particle.velocity.y * t - .045 * t * t,
-          particle.origin.z + particle.velocity.z * t,
+          particle.origin.x + particle.velocity.x * t + Math.sin(laserTime * 23 + index) * .03,
+          particle.origin.y + particle.velocity.y * t - .045 * t * t + Math.cos(laserTime * 18 + index) * .025,
+          particle.origin.z + particle.velocity.z * t + Math.sin(laserTime * 20 + index * 1.3) * .03,
         );
       }
     }
@@ -303,7 +307,7 @@ function animate(now) {
     // Units travel one-way along the shaft, over each corresponding fin.
     const t = (laserTime * (.2 + lightPower / 420) + phase) % 1;
     const radial = stream * Math.PI * 2 / finCount;
-    unit.position.set(Math.cos(radial) * .76, 2.18 - t * 1.6, Math.sin(radial) * .76);
+    unit.position.set(Math.cos(radial) * .76 + Math.sin(laserTime * 16 + phase * 10) * .018, 2.18 - t * 1.6 + Math.cos(laserTime * 14 + phase * 8) * .02, Math.sin(radial) * .76 + Math.sin(laserTime * 12 + phase * 9) * .018);
   });
   if (moving && lightPower > 0) {
     // Only active laser power applies torque to the fins.

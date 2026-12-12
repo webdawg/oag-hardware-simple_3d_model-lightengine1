@@ -133,10 +133,26 @@ modeButton.addEventListener('click', () => {
   moving = !moving;
   modeValue.textContent = moving ? 'MOVING' : 'STATIC';
 });
+const savedView = localStorage.getItem('oag-lightengine-view');
+if (savedView) {
+  try {
+    const view = JSON.parse(savedView);
+    camera.position.fromArray(view.camera);
+    controls.target.fromArray(view.target);
+    controls.update();
+  } catch { localStorage.removeItem('oag-lightengine-view'); }
+}
+document.querySelector('#set-view').addEventListener('click', () => {
+  localStorage.setItem('oag-lightengine-view', JSON.stringify({
+    camera: camera.position.toArray(),
+    target: controls.target.toArray(),
+  }));
+});
 document.querySelector('#reset').addEventListener('click', () => {
   camera.position.set(0, 1.8, 5.2);
   controls.target.set(0, 1.05, 0);
   controls.update();
+  localStorage.removeItem('oag-lightengine-view');
 });
 
 function resize() {

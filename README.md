@@ -24,6 +24,8 @@ Open <http://localhost:8080>.
 - Use the **Light flow units** slider to add light and control rotation; it starts at 0% (frozen), and higher light flow spins faster
 - The hollow-core fiber and bright moving units are a conceptual visualization; they are not established fundamental particles
 - Use the **Disc** button to switch between moving and static
+- Orbit/zoom the model, then use **Set current view** to save that placement in this browser
+- Use **Reset view** to clear the saved placement and return to the default
 - Use **Reset view** to restore the camera
 
 ## Agent operating rules

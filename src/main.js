@@ -142,9 +142,9 @@ wheelRim.rotation.x = Math.PI / 2;
 rotor.add(wheelRim);
 
 // A speculative transformed material: mirror-like, but not a claim of a real dimension portal.
-const mirrorMaterial = new THREE.MeshPhysicalMaterial({ color: 0x94efff, metalness: 1, roughness: .035, clearcoat: 1, clearcoatRoughness: .04, emissive: 0x0b5265, emissiveIntensity: 1.8 });
-const multidimensionalMirror = new THREE.Mesh(new THREE.OctahedronGeometry(.27, 2), mirrorMaterial);
-multidimensionalMirror.scale.set(1.1, .45, 1.1);
+const mirrorMaterial = new THREE.MeshPhysicalMaterial({ color: 0x94efff, metalness: 1, roughness: .08, clearcoat: 1, clearcoatRoughness: .04, emissive: 0x0b5265, emissiveIntensity: 1.8 });
+const multidimensionalMirror = new THREE.Mesh(new THREE.IcosahedronGeometry(.29, 1), mirrorMaterial);
+multidimensionalMirror.scale.set(1.05, .72, 1.05);
 multidimensionalMirror.position.set(0, 1.83, .28);
 bulb.add(multidimensionalMirror);
 
@@ -212,8 +212,7 @@ function animate(now) {
     });
     const roleSpeed = { transmitter: 3.5, receiver: 2.2, generator: 4.6, decoder: 1.5, encoder: 2.9 }[role];
     rotor.rotation.y += delta * roleSpeed;
-    rotor.rotation.x += delta * .65;
-    model.rotation.y += delta * .12;
+    // The transformed core is a solid, stationary shape; only the flat frisbee wheel spins.
   }
   controls.update();
   renderer.render(scene, camera);

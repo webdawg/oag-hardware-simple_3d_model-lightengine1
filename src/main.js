@@ -173,7 +173,7 @@ floor.rotation.x = -Math.PI / 2; floor.position.y = -.45; floor.receiveShadow = 
 const halo = new THREE.Mesh(new THREE.RingGeometry(1.35, 1.75, 64), new THREE.MeshBasicMaterial({ color: 0x1b9ab5, transparent: true, opacity: .13, side: THREE.DoubleSide }));
 halo.rotation.x = -Math.PI / 2; halo.position.y = -.43; scene.add(halo);
 
-let moving = true;
+let moving = false;
 let role = 'transmitter';
 const roleDescriptions = {
   transmitter: 'Sends a modulated light signal through the hollow core.',

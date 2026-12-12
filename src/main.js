@@ -62,6 +62,15 @@ for (let i = 0; i < finCount; i++) {
   disc.add(fin); finMeshes.push({ fin, radial });
 }
 
+// Stylized light-flow units: they cross the disc, hit the fin field, and bounce outward.
+const lightFlow = new THREE.Group();
+object.add(lightFlow);
+const lightUnits = [];
+for (let i = 0; i < 18; i++) {
+  const unit = new THREE.Mesh(new THREE.SphereGeometry(.018, 8, 8), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .9 }));
+  lightFlow.add(unit); lightUnits.push({ unit, phase: i / 18, lane: (i % 5 - 2) * .12 });
+}
+
 // The pin and disc sit inside a single glass globe.
 const globe = new THREE.Mesh(
   new THREE.SphereGeometry(1.48, 64, 40),
@@ -91,13 +100,13 @@ zAngleSlider.addEventListener('input', () => {
 });
 const modeButton = document.querySelector('#mode');
 const modeValue = document.querySelector('#mode-value');
-let spinSpeed = 0;
+let lightPower = 0;
 const spinSlider = document.querySelector('#spin-speed');
 const spinValue = document.querySelector('#spin-speed-value');
 spinSlider.addEventListener('input', () => {
-  spinSpeed = Number(spinSlider.value);
-  spinValue.textContent = `${spinSpeed}%`;
-  moving = spinSpeed > 0;
+  lightPower = Number(spinSlider.value);
+  spinValue.textContent = `${lightPower}%`;
+  moving = lightPower > 0;
   modeValue.textContent = moving ? 'MOVING' : 'STATIC';
 });
 modeButton.addEventListener('click', () => {
@@ -123,7 +132,19 @@ function animate(now) {
   requestAnimationFrame(animate);
   const delta = Math.min((now - previous) / 1000, .05);
   previous = now;
-  if (moving && spinSpeed > 0) disc.rotation.z += delta * (spinSpeed / 100) * 8;
+  if (moving && lightPower > 0) {
+    // More light units produce proportionally more angular velocity.
+    disc.rotation.z += delta * (lightPower / 100) * 8;
+    lightUnits.forEach(({ unit, phase, lane }) => {
+      const t = (now / 1000 * (.16 + lightPower / 420) + phase) % 1;
+      if (t < .5) {
+        unit.position.set(-1.02 + t * 2.04, 1.36 + lane + Math.sin(t * 18 + phase * 9) * .08, .48);
+      } else {
+        const bounce = (t - .5) * 2;
+        unit.position.set(.02 + bounce * .92, 1.36 + lane + Math.sin(bounce * 11 + phase * 7) * (.16 + lane), .48);
+      }
+    });
+  }
   controls.update();
   renderer.render(scene, camera);
 }

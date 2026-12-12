@@ -1,8 +1,8 @@
 # OAG Hardware Simple 3D Model — Light Engine 1
 
-A minimal browser-based 3D art study: one solid metal disc spinning face-on, with six adjustable turbine fins mounted outside its rim. Each fin has adjustable radial angle and Z-axis curve/pitch, while its thin pin extends away behind it inside a glass globe.
+A minimal browser-based 3D art study: one solid metal disc spinning face-on, with six adjustable turbine fins mounted outside its rim. Stylized light-flow units cross the disc, bounce into different outbound paths, and drive the disc: more light flow produces faster spin. Each fin has adjustable radial angle and Z-axis curve/pitch, while its thin pin extends away behind it inside a glass globe.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. This is an art concept, not a claim of a working communications, energy, or dimensional device.
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. The light units and bounce paths are an artistic visualization, not a literal claim about fundamental photon mechanics. This is not a claim of a working communications, energy, or dimensional device.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Open <http://localhost:8080>.
 - Right-drag to pan
 - Use the **Turbine fin angle** slider to adjust the outer radial fin angle; it starts at 45°
 - Use the **Fin Z curve** slider to adjust the fins’ out-of-plane Z-axis pitch; it starts at 45°
-- Use the **Disc spin speed** slider to start and control rotation; it starts at 0% (frozen)
+- Use the **Light flow units** slider to add light and control rotation; it starts at 0% (frozen), and higher light flow spins faster
 - Use the **Disc** button to switch between moving and static
 - Use **Reset view** to restore the camera
 

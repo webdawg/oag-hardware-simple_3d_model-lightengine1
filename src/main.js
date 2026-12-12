@@ -78,9 +78,20 @@ for (let i = 0; i < finCount; i++) {
 // Tiny aerodynamic light units move across the fins like wind; the larger laser streams stay stationary.
 const lightFlow = new THREE.Group();
 object.add(lightFlow);
+// Visible continuous ribbons make the matter-like flow readable over the fins.
+const streamRibbonMaterial = new THREE.MeshBasicMaterial({ color: 0x67efff, transparent: true, opacity: .42, blending: THREE.AdditiveBlending, depthWrite: false });
+for (const lane of [-.24, 0, .24]) {
+  const ribbonPath = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-1.15, 1.36 + lane, .5),
+    new THREE.Vector3(-.35, 1.36 + lane, .5),
+    new THREE.Vector3(.35, 1.36 + lane, .5),
+    new THREE.Vector3(1.15, 1.36 + lane, .5),
+  ]);
+  lightFlow.add(new THREE.Mesh(new THREE.TubeGeometry(ribbonPath, 32, .018, 8, false), streamRibbonMaterial));
+}
 const lightUnits = [];
 for (let i = 0; i < 72; i++) {
-  const unit = new THREE.Mesh(new THREE.SphereGeometry(.007, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .78 }));
+  const unit = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .78 }));
   lightFlow.add(unit); lightUnits.push({ unit, phase: i / 72, lane: (i % 9 - 4) * .07 });
 }
 

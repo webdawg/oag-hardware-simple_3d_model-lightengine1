@@ -93,7 +93,31 @@ function lightPath(from, to) {
 lightPath(new THREE.Vector3(0, 1.83, .08), new THREE.Vector3(-.98, 1.83, .08));
 lightPath(new THREE.Vector3(0, 1.83, .08), new THREE.Vector3(.98, 1.83, .08));
 
-// The "spinny thing": a wheel floating around the split light paths.
+// A small metal figure is suspended at the center of the glass envelope.
+const metalMan = new THREE.Group();
+bulb.add(metalMan);
+const manMaterial = new THREE.MeshStandardMaterial({ color: 0x9baeb2, metalness: .9, roughness: .2 });
+const manDark = new THREE.MeshStandardMaterial({ color: 0x26363b, metalness: .8, roughness: .25 });
+const manHead = new THREE.Mesh(new THREE.SphereGeometry(.18, 24, 16), manMaterial);
+manHead.position.set(0, 2.35, .04); metalMan.add(manHead);
+const manBody = new THREE.Mesh(new THREE.BoxGeometry(.28, .5, .18), manMaterial);
+manBody.position.set(0, 1.88, .04); metalMan.add(manBody);
+const manChest = new THREE.Mesh(new THREE.BoxGeometry(.38, .18, .22), manDark);
+manChest.position.set(0, 2.03, .13); metalMan.add(manChest);
+function limb(a, b, radius = .045) {
+  const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
+  const direction = new THREE.Vector3().subVectors(end, start);
+  const part = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, direction.length(), 12), manMaterial);
+  part.position.copy(start).add(end).multiplyScalar(.5);
+  part.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
+  metalMan.add(part);
+}
+limb([-.13, 2.02, .04], [-.38, 1.76, .04]);
+limb([.13, 2.02, .04], [.38, 1.76, .04]);
+limb([-.09, 1.64, .04], [-.14, 1.28, .04]);
+limb([.09, 1.64, .04], [.14, 1.28, .04]);
+
+// The "spinny thing": a wheel with flat fins floating around the metal figure.
 const rotor = new THREE.Group();
 rotor.position.y = 1.83;
 bulb.add(rotor);
@@ -104,8 +128,8 @@ for (let i = 0; i < 3; i++) {
   blade.rotation.z = i * (Math.PI * 2 / 3);
   const arm = new THREE.Mesh(new THREE.BoxGeometry(.72, .035, .055), darkMetal);
   arm.position.x = .36; blade.add(arm);
-  const paddle = new THREE.Mesh(new THREE.CapsuleGeometry(.13, .29, 8, 16), darkMetal);
-  paddle.scale.set(.6, 1.5, .28); paddle.position.set(.7, .05, 0); paddle.rotation.z = -.35; blade.add(paddle);
+  const paddle = new THREE.Mesh(new THREE.BoxGeometry(.34, .055, .2), darkMetal);
+  paddle.position.set(.7, .05, 0); paddle.rotation.z = -.35; blade.add(paddle);
   rotor.add(blade);
 }
 const rotorHub = new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 12), metal);

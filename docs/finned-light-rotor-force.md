@@ -47,7 +47,7 @@ The visual model does not currently claim calibrated physical units. These equat
 6. The change in momentum creates a tangential impulse on the fin.
 7. The impulse is accumulated as rotor torque.
 8. The rotor angular velocity changes according to the accumulated torque and damping.
-9. The unit either bounces within the globe, dissipates after the configured lifetime, or occasionally enters an escape fiber and leaves the globe.
+9. The cascade sends one unit toward an output fiber; the unit leaves the globe through one of the configured output fibers.
 
 The interaction is intentionally **occasional**, not continuous pressure from every unit. This preserves the visual idea of discrete force events while allowing many events over time to produce smooth motion.
 
@@ -82,7 +82,7 @@ A later simulation can expose:
 - shaft friction and damping;
 - bounce dissipation lifetime (default visual value: 3 seconds);
 - fin-bounce interval (default visual value: one event per second);
-- probability of entering an escape fiber;
+- output-fiber routing policy (the current concept routes one unit out for every cascade);
 - number and placement of hollow-core escape fibers;
 - energy loss per interaction;
 - conservation and accounting diagnostics.

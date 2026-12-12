@@ -121,7 +121,7 @@ const bounceUnits = [];
 for (let i = 0; i < 24; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.022, 7, 7), new THREE.MeshBasicMaterial({ color: 0xfff1a3, transparent: true, opacity: .96, depthTest: false }));
   unit.visible = false; object.add(unit);
-  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: i % 4 === 0, target: escapeTargets[i % escapeTargets.length] });
+  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: escapeTargets[i % escapeTargets.length] });
 }
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .95, depthTest: false }));
@@ -267,6 +267,7 @@ function animate(now) {
         const escapeStart = bounceInterval * .45;
         const t = Math.min((particle.age - escapeStart) / Math.max(dissipation - escapeStart, .1), 1);
         particle.unit.position.copy(particle.origin).lerp(particle.target, t);
+        if (t >= 1) { particle.state = 'stream'; particle.age = 0; }
       } else {
         const t = particle.age;
         particle.unit.position.set(

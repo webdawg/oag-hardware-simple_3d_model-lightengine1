@@ -25,11 +25,14 @@
       <aside class="controls">
         <div class="panel-heading"><span>01</span> MODEL CONTROLS</div>
         <p class="model-note">A face-on disc spins in front of its hidden pin, inside a glass globe.</p>
+        <label for="fin-angle">TURBINE FIN ANGLE <output id="fin-angle-value">45°</output></label>
+        <input id="fin-angle" type="range" min="0" max="90" value="45" />
         <button id="mode" type="button">Disc: <strong id="mode-value">STATIC</strong> <span>◈</span></button>
         <button id="reset" type="button">Reset view <span>↺</span></button>
         <div class="legend">
           <div><b class="dot amber"></b> Face-on metal disc</div>
-          <div><b class="dot dark"></b> Pin behind disc / glass globe</div>
+          <div><b class="dot dark"></b> Adjustable outer turbine fins</div>
+          <div><b class="dot blue"></b> Pin behind disc / glass globe</div>
         </div>
       </aside>
 

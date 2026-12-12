@@ -1,6 +1,6 @@
 # OAG Hardware Simple 3D Model — Light Engine 1
 
-A minimal browser-based 3D art study: one solid metal disc spinning face-on, with its thin pin extending away behind it, all enclosed inside a glass globe.
+A minimal browser-based 3D art study: one solid metal disc spinning face-on, with six adjustable turbine fins mounted outside its rim, its thin pin extending away behind it, all enclosed inside a glass globe.
 
 The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. This is an art concept, not a claim of a working communications, energy, or dimensional device.
 
@@ -19,6 +19,7 @@ Open <http://localhost:8080>.
 - Drag to orbit
 - Scroll to zoom
 - Right-drag to pan
+- Use the **Turbine fin angle** slider to adjust the outer fin pitch; it starts at 45°
 - Use the **Disc** button to switch between moving and static
 - Use **Reset view** to restore the camera
 

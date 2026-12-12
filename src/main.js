@@ -48,6 +48,19 @@ disc.add(rim);
 const mark = new THREE.Mesh(new THREE.BoxGeometry(.08, .32, .012), new THREE.MeshBasicMaterial({ color: 0x79edff }));
 mark.position.set(.25, .13, .075); disc.add(mark);
 
+// Adjustable turbine fins sit outside the disc rim.
+const finMaterial = new THREE.MeshStandardMaterial({ color: 0x45636b, metalness: .88, roughness: .22, emissive: 0x07343e, emissiveIntensity: 1.2 });
+const finMeshes = [];
+const finCount = 6;
+let finAngle = THREE.MathUtils.degToRad(45);
+for (let i = 0; i < finCount; i++) {
+  const radial = i * Math.PI * 2 / finCount;
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(.3, .075, .045), finMaterial);
+  fin.position.set(Math.cos(radial) * .76, Math.sin(radial) * .76, .08);
+  fin.rotation.z = radial + finAngle;
+  disc.add(fin); finMeshes.push({ fin, radial });
+}
+
 // The pin and disc sit inside a single glass globe.
 const globe = new THREE.Mesh(
   new THREE.SphereGeometry(1.48, 64, 40),
@@ -61,6 +74,13 @@ const floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshSt
 floor.rotation.x = -Math.PI / 2; floor.position.y = -.12; scene.add(floor);
 
 let moving = false;
+const angleSlider = document.querySelector('#fin-angle');
+const angleValue = document.querySelector('#fin-angle-value');
+angleSlider.addEventListener('input', () => {
+  finAngle = THREE.MathUtils.degToRad(Number(angleSlider.value));
+  angleValue.textContent = `${angleSlider.value}°`;
+  finMeshes.forEach(({ fin, radial }) => { fin.rotation.z = radial + finAngle; });
+});
 const modeButton = document.querySelector('#mode');
 const modeValue = document.querySelector('#mode-value');
 modeButton.addEventListener('click', () => {

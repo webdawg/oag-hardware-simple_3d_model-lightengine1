@@ -24,8 +24,8 @@ glow.position.set(0, 1.55, .3); scene.add(glow);
 
 // The entire object: one thin pin and one solid disc.
 const object = new THREE.Group();
-// Initial art pose: the complete unit leans 45°, with its support post directed toward the ground.
-object.rotation.z = THREE.MathUtils.degToRad(-45);
+// Initial art pose: restore the upright view, then tilt the complete unit 45° forward toward the fourth wall.
+object.rotation.x = THREE.MathUtils.degToRad(-45);
 scene.add(object);
 const pinMaterial = new THREE.MeshStandardMaterial({ color: 0x718086, metalness: .92, roughness: .2 });
 const discMaterial = new THREE.MeshPhysicalMaterial({

@@ -127,6 +127,7 @@ for (let i = 0; i < 24; i++) {
 }
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .95, depthTest: false }));
+  unit.visible = false;
   lightFlow.add(unit); lightUnits.push({ unit, phase: i / 72, stream: i % finCount });
 }
 
@@ -287,7 +288,14 @@ function animate(now) {
       if (t >= 1) {
         particle.state = 'bounce'; particle.age = 0;
         particle.origin.copy(particle.unit.position);
-        particle.velocity.set((index % 2 ? 1 : -1) * (.42 + (index % 3) * .12), .28 + (index % 4) * .08, (index % 2 ? -.32 : .32));
+        const radial = particle.stream * Math.PI * 2 / finCount;
+        const direction = index % 2 ? 1 : -1;
+        // Deflect tangentially from the exact fin it touched, rather than passing through it.
+        particle.velocity.set(
+          -Math.sin(radial) * direction * (.42 + (index % 3) * .12) + Math.cos(radial) * .16,
+          .28 + (index % 4) * .08,
+          Math.cos(radial) * direction * (.42 + (index % 3) * .12) + Math.sin(radial) * .16,
+        );
       }
     } else {
       particle.age += delta;

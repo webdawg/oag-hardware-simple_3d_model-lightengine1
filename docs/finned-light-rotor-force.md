@@ -42,12 +42,13 @@ The visual model does not currently claim calibrated physical units. These equat
 1. An energy unit enters a shaft-parallel stream.
 2. It moves toward the fin plane in one direction.
 3. An interaction probability is evaluated when it reaches a fin.
-4. Most units pass through without applying force.
-5. An interacting unit changes its outbound direction.
-6. The change in momentum creates a tangential impulse on the fin.
-7. The impulse is accumulated as rotor torque.
-8. The rotor angular velocity changes according to the accumulated torque and damping.
-9. The cascade sends one unit toward an output fiber; the unit leaves the globe through one of the configured output fibers.
+4. Most visual stream paths carry no discrete unit through the fin; discrete energy units are selected for collision events.
+5. At the fin plane, the selected unit stops on contact and bounces tangentially away from the exact fin it touched.
+6. An interacting unit changes its outbound direction.
+7. The change in momentum creates a tangential impulse on the fin.
+8. The impulse is accumulated as rotor torque.
+9. The rotor angular velocity changes according to the accumulated torque and damping.
+10. The cascade sends one unit toward an output fiber; the unit leaves the globe through one of the configured output fibers.
 
 The interaction is intentionally **occasional**, not continuous pressure from every unit. This preserves the visual idea of discrete force events while allowing many events over time to produce smooth motion.
 

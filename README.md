@@ -1,8 +1,8 @@
 # OAG Hardware Simple 3D Model — Light Engine 1
 
-A lightweight browser-based 3D concept model for an OAG hardware light engine: a transparent glass outer envelope with one solid, fin-shaped light core, a center splitter, light-flow particles, and a frisbee-like wheel with flat fins.
+A minimal browser-based 3D art study: one thin metal pin supporting one solid metal disc. Nothing else is part of the model.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. In moving mode, split light flows through the frisbee like wind and drives its vertical-axis spin; static mode keeps the wheel and flow still. The transformed core is one solid dime-like disc facing the user broadside and seated on the tip of a small cylindrical pin. Only roughly 10% of its rim carries small turbine fins. It remains stationary while the flat frisbee wheel spins; it is a speculative visual element, not evidence of another dimension or an established physical mechanism. The concept can be viewed in five roles: transmitter, receiver, generator, decoder, and encoder. These are interface-level concepts, not claims of a working communications or energy device.
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode rotates the disc; static mode keeps it still. This is an art concept, not a claim of a working communications, energy, or dimensional device.
 
 ## Run locally
 
@@ -19,8 +19,7 @@ Open <http://localhost:8080>.
 - Drag to orbit
 - Scroll to zoom
 - Right-drag to pan
-- Use the **Wheel** button to switch the wheel between moving and static
-- Select an **Engine role** to view the transmitter, receiver, generator, decoder, or encoder concept
+- Use the **Disc** button to switch between moving and static
 - Use **Reset view** to restore the camera
 
 ## Agent operating rules

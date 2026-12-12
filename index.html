@@ -24,24 +24,12 @@
 
       <aside class="controls">
         <div class="panel-heading"><span>01</span> MODEL CONTROLS</div>
-        <label for="intensity">SPLIT LIGHT POWER <output id="intensity-value">75%</output></label>
-        <input id="intensity" type="range" min="0" max="100" value="75" />
-        <label for="role">ENGINE ROLE</label>
-        <select id="role">
-          <option value="transmitter">Transmitter</option>
-          <option value="receiver">Receiver</option>
-          <option value="generator">Generator</option>
-          <option value="decoder">Decoder</option>
-          <option value="encoder">Encoder</option>
-        </select>
-        <p id="role-description" class="role-description">Sends a modulated light signal through the hollow core.</p>
-        <button id="mode" type="button">Wheel: <strong id="mode-value">STATIC</strong> <span>◈</span></button>
+        <p class="model-note">A single disc balanced on a single pin.</p>
+        <button id="mode" type="button">Disc: <strong id="mode-value">STATIC</strong> <span>◈</span></button>
         <button id="reset" type="button">Reset view <span>↺</span></button>
         <div class="legend">
-          <div><b class="dot blue"></b> Split light paths</div>
-          <div><b class="dot amber"></b> Pin-mounted dime core</div>
-          <div><b class="dot dark"></b> 10% turbine edge fins</div>
-          <div><b class="dot violet"></b> Stationary transformed core
+          <div><b class="dot amber"></b> Solid metal disc</div>
+          <div><b class="dot dark"></b> Thin metal pin</div>
         </div>
       </aside>
 

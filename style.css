@@ -17,6 +17,7 @@ label { display: flex; justify-content: space-between; font-size: 10px; letter-s
 input { width: 100%; margin: 18px 0 30px; accent-color: var(--cyan); }
 select { width: 100%; margin-top: 12px; padding: 11px; color: var(--ink); background: #0c1519; border: 1px solid #40535b; font: inherit; font-size: 10px; text-transform: uppercase; }
 .role-description { min-height: 38px; margin: 11px 0 28px; color: var(--muted); font-size: 9px; line-height: 1.65; }
+.model-note { margin: 0 0 28px; color: var(--muted); font-size: 10px; line-height: 1.7; }
 button + button { margin-top: 10px; }
 button { width: 100%; color: var(--ink); background: transparent; border: 1px solid #40535b; padding: 13px; text-align: left; font: inherit; font-size: 11px; cursor: pointer; } button:hover { border-color: var(--cyan); color: var(--cyan); } button span { float: right; font-size: 17px; }
 .legend { border-top: 1px solid var(--line); margin-top: 45px; padding-top: 18px; color: var(--muted); font-size: 9px; line-height: 2.8; } .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; } .blue { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); } .amber { background: var(--amber); } .dark { background: #394950; } .violet { background: #c58cff; box-shadow: 0 0 8px #c58cff; }

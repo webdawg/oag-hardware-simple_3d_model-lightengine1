@@ -106,7 +106,23 @@ for (let i = 0; i < finCount; i++) {
   attachFiber(x, z, .2, .58);
   attachFiber(x, z, 2.18, 2.58);
 }
+// Four additional hollow-core escape fibers provide occasional exits from the globe.
+const escapeTargets = [
+  new THREE.Vector3(-1.18, 2.15, .2), new THREE.Vector3(1.18, 2.05, .2),
+  new THREE.Vector3(-1.02, .55, .2), new THREE.Vector3(1.02, .62, .2),
+];
+for (const target of escapeTargets) {
+  const path = new THREE.LineCurve3(new THREE.Vector3(0, 1.36, 0), target.clone().multiplyScalar(1.22));
+  object.add(new THREE.Mesh(new THREE.TubeGeometry(path, 24, .045, 8, false), fiberJacketMaterial));
+  object.add(new THREE.Mesh(new THREE.TubeGeometry(path, 24, .014, 6, false), fiberCoreMaterial));
+}
 const lightUnits = [];
+const bounceUnits = [];
+for (let i = 0; i < 24; i++) {
+  const unit = new THREE.Mesh(new THREE.SphereGeometry(.016, 7, 7), new THREE.MeshBasicMaterial({ color: 0xfff1a3, transparent: true, opacity: .92, depthTest: false }));
+  unit.visible = false; object.add(unit);
+  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: i % 4 === 0, target: escapeTargets[i % escapeTargets.length] });
+}
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .95, depthTest: false }));
   lightFlow.add(unit); lightUnits.push({ unit, phase: i / 72, stream: i % finCount });
@@ -165,6 +181,7 @@ zAngleSlider.addEventListener('input', () => {
 const modeButton = document.querySelector('#mode');
 const modeValue = document.querySelector('#mode-value');
 let lightPower = 0;
+let dissipation = 3;
 const spinSlider = document.querySelector('#spin-speed');
 const spinValue = document.querySelector('#spin-speed-value');
 spinSlider.addEventListener('input', () => {
@@ -172,6 +189,12 @@ spinSlider.addEventListener('input', () => {
   spinValue.textContent = `${lightPower}%`;
   moving = lightPower > 0;
   modeValue.textContent = moving ? 'MOVING' : 'STATIC';
+});
+const dissipationSlider = document.querySelector('#dissipation');
+const dissipationValue = document.querySelector('#dissipation-value');
+dissipationSlider.addEventListener('input', () => {
+  dissipation = Number(dissipationSlider.value);
+  dissipationValue.textContent = `${dissipation.toFixed(1)}s`;
 });
 modeButton.addEventListener('click', () => {
   moving = !moving;
@@ -214,6 +237,37 @@ function animate(now) {
   previous = now;
   // Laser streams are always active, whether the disc is stopped or spinning.
   const laserTime = now / 1000;
+  const flowFactor = lightPower / 100;
+  bounceUnits.forEach((particle, index) => {
+    if (flowFactor === 0) { particle.unit.visible = false; return; }
+    particle.unit.visible = true;
+    if (particle.state === 'stream') {
+      particle.age += delta * (.45 + flowFactor * 1.8);
+      const t = Math.min(particle.age / .8, 1);
+      const radial = particle.stream * Math.PI * 2 / finCount;
+      particle.unit.position.set(Math.cos(radial) * .76, 2.18 - t * .82, Math.sin(radial) * .76);
+      if (t >= 1) {
+        particle.state = 'bounce'; particle.age = 0;
+        particle.origin.copy(particle.unit.position);
+        particle.velocity.set((index % 2 ? 1 : -1) * (.2 + (index % 3) * .08), .14 + (index % 4) * .05, (index % 2 ? -.16 : .16));
+      }
+    } else {
+      particle.age += delta;
+      if (particle.age >= dissipation) {
+        particle.state = 'stream'; particle.age = 0; particle.unit.visible = true;
+      } else if (particle.escape && particle.age > .45) {
+        const t = Math.min((particle.age - .45) / Math.max(dissipation - .45, .1), 1);
+        particle.unit.position.copy(particle.origin).lerp(particle.target, t);
+      } else {
+        const t = particle.age;
+        particle.unit.position.set(
+          particle.origin.x + particle.velocity.x * t,
+          particle.origin.y + particle.velocity.y * t - .045 * t * t,
+          particle.origin.z + particle.velocity.z * t,
+        );
+      }
+    }
+  });
   fiberUnits.forEach(({ unit, phase }) => {
     const t = (laserTime * (.22 + lightPower / 500) + phase) % 1;
     unit.position.copy(fiberCurve.getPoint(t));

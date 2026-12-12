@@ -2,7 +2,7 @@
 
 A minimal browser-based 3D art study: an upright glass globe containing a level solid **Finned Light Rotor** with six adjustable turbine fins. The disc remains perpendicular to its vertical pin and spins on top like a top. The top is pulled 45° toward the viewer/fourth wall, opposite a pushed-away lean, with its post directed toward the ground. The model uses one bare line-drawn wireframe stream per turbine fin, parallel to the shaft, with a hollow-core fiber attached to both ends of every line. Tiny light units continuously move along those same parallel streams like aerodynamic wind. The device is centered at the globe’s center while tilted; laser power applies torque, so more power produces faster spin. Each fin has adjustable radial angle and Z-axis curve/pitch.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. The laser paths and fin impacts are an artistic visualization. The laser streams are always active; only their applied torque is adjustable. This is not a claim of a working communications, energy, or dimensional device. The intended interaction—occasional energy-unit deflection producing tangential force and rotor torque—is documented in [`docs/finned-light-rotor-force.md`](docs/finned-light-rotor-force.md).
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. The laser paths, fin impacts, bouncing energy units, dissipation, and escape fibers are an artistic visualization. The laser streams are always active; energy flow controls rotor torque. Some energy units bounce inside the globe, dissipate after the selected duration, or occasionally escape through one of four hollow-core globe fibers. This is not a claim of a working communications, energy, or dimensional device. The intended interaction is documented in [`docs/finned-light-rotor-force.md`](docs/finned-light-rotor-force.md).
 
 ## Run locally
 
@@ -21,7 +21,8 @@ Open <http://localhost:8080>.
 - Right-drag to pan
 - Use the **Turbine fin angle** slider to adjust the outer radial fin angle; it starts at 45°
 - Use the **Fin Z curve** slider to adjust the fins’ out-of-plane Z-axis pitch; it starts at 45°
-- Use the **Laser power / fin torque** slider to control fin torque; it starts at 0% (disc frozen), while the laser streams continue moving
+- Use the **Energy flow / fin torque** slider to add energy; more flow spins the Finned Light Rotor faster
+- Use the **Bounce dissipation** slider to control how long bounced energy remains inside; it starts at 3.0 seconds
 - The hollow-core fiber and bright moving units are a conceptual visualization; they are not established fundamental particles
 - There is one stationary stream per fin; every stream remains parallel to the shaft rather than changing direction
 - Use the **Finned Light Rotor** button to switch between moving and static

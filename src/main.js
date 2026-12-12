@@ -107,12 +107,14 @@ for (let i = 0; i < finCount; i++) {
   attachFiber(x, z, 2.18, 2.58);
 }
 // Four additional hollow-core escape fibers provide occasional exits from the globe.
+const globeCenterLocal = new THREE.Vector3(0, 1.36, 0);
 const escapeTargets = [
   new THREE.Vector3(-1.18, 2.15, .2), new THREE.Vector3(1.18, 2.05, .2),
   new THREE.Vector3(-1.02, .55, .2), new THREE.Vector3(1.02, .62, .2),
 ];
+const outputEndpoints = escapeTargets.map((target) => globeCenterLocal.clone().add(target.clone().sub(globeCenterLocal).normalize().multiplyScalar(2.1)));
 for (const target of escapeTargets) {
-  const path = new THREE.LineCurve3(new THREE.Vector3(0, 1.36, 0), target.clone().multiplyScalar(1.6));
+  const path = new THREE.LineCurve3(globeCenterLocal, outputEndpoints[escapeTargets.indexOf(target)]);
   object.add(new THREE.Mesh(new THREE.TubeGeometry(path, 24, .045, 8, false), fiberJacketMaterial));
   object.add(new THREE.Mesh(new THREE.TubeGeometry(path, 24, .014, 6, false), fiberCoreMaterial));
 }
@@ -121,7 +123,7 @@ const bounceUnits = [];
 for (let i = 0; i < 24; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.022, 7, 7), new THREE.MeshBasicMaterial({ color: 0xfff1a3, transparent: true, opacity: .96, depthTest: false }));
   unit.visible = false; object.add(unit);
-  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: escapeTargets[i % escapeTargets.length].clone().multiplyScalar(1.6) });
+  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: outputEndpoints[i % outputEndpoints.length].clone() });
 }
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .95, depthTest: false }));
@@ -162,8 +164,8 @@ globeRim.rotation.x = Math.PI / 2; globeRim.position.set(0, 1.36, 0); scene.add(
 const portRingMaterial = new THREE.MeshStandardMaterial({ color: 0x263b42, metalness: .8, roughness: .25 });
 const portHoleMaterial = new THREE.MeshBasicMaterial({ color: 0x020608 });
 for (const localTarget of escapeTargets) {
-  const localDirection = localTarget.clone().normalize();
-  const localPort = new THREE.Vector3(0, 1.36, 0).add(localDirection.clone().multiplyScalar(1.48));
+  const localDirection = localTarget.clone().sub(globeCenterLocal).normalize();
+  const localPort = globeCenterLocal.clone().add(localDirection.clone().multiplyScalar(1.48));
   const worldPort = object.localToWorld(localPort.clone());
   const worldDirection = object.localToWorld(localPort.clone().add(localDirection)).sub(worldPort).normalize();
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.11, .025, 10, 32), portRingMaterial);
@@ -280,7 +282,8 @@ function animate(now) {
       } else if (particle.escape && particle.age > bounceInterval * .45) {
         const escapeStart = bounceInterval * .45;
         const t = Math.min((particle.age - escapeStart) / Math.max(dissipation - escapeStart, .1), 1);
-        particle.unit.position.copy(particle.origin).lerp(particle.target, t);
+        // Once released, the unit is constrained to the exact center-to-port fiber path.
+        particle.unit.position.copy(globeCenterLocal).lerp(particle.target, t);
         if (t >= 1) { particle.state = 'stream'; particle.age = 0; }
       } else {
         const t = particle.age;

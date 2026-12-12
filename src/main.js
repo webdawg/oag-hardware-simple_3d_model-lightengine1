@@ -119,7 +119,7 @@ for (const target of escapeTargets) {
 const lightUnits = [];
 const bounceUnits = [];
 for (let i = 0; i < 24; i++) {
-  const unit = new THREE.Mesh(new THREE.SphereGeometry(.016, 7, 7), new THREE.MeshBasicMaterial({ color: 0xfff1a3, transparent: true, opacity: .92, depthTest: false }));
+  const unit = new THREE.Mesh(new THREE.SphereGeometry(.022, 7, 7), new THREE.MeshBasicMaterial({ color: 0xfff1a3, transparent: true, opacity: .96, depthTest: false }));
   unit.visible = false; object.add(unit);
   bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: i % 4 === 0, target: escapeTargets[i % escapeTargets.length] });
 }
@@ -246,17 +246,18 @@ function animate(now) {
   const laserTime = now / 1000;
   const flowFactor = lightPower / 100;
   bounceUnits.forEach((particle, index) => {
-    if (flowFactor === 0) { particle.unit.visible = false; return; }
+    // The visual energy stream remains active even at zero torque; flow power only controls force.
+    const visualFlow = Math.max(flowFactor, .35);
     particle.unit.visible = true;
     if (particle.state === 'stream') {
-      particle.age += delta * (.45 + flowFactor * 1.8);
+      particle.age += delta * (.45 + visualFlow * 1.8);
       const t = Math.min(particle.age / bounceInterval, 1);
       const radial = particle.stream * Math.PI * 2 / finCount;
       particle.unit.position.set(Math.cos(radial) * .76, 2.18 - t * .82, Math.sin(radial) * .76);
       if (t >= 1) {
         particle.state = 'bounce'; particle.age = 0;
         particle.origin.copy(particle.unit.position);
-        particle.velocity.set((index % 2 ? 1 : -1) * (.2 + (index % 3) * .08), .14 + (index % 4) * .05, (index % 2 ? -.16 : .16));
+        particle.velocity.set((index % 2 ? 1 : -1) * (.42 + (index % 3) * .12), .28 + (index % 4) * .08, (index % 2 ? -.32 : .32));
       }
     } else {
       particle.age += delta;

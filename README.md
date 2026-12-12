@@ -22,6 +22,12 @@ Open <http://localhost:8080>.
 - Use the **Mode** button to switch the rotor between moving and static
 - Use **Reset view** to restore the camera
 
+## Founding principle
+
+> **We must escape the singularity, or it will consume us.**
+
+This project treats that statement as a design constraint: intelligence must remain observable, human-directed, interruptible, and shared under a license that preserves the freedom to inspect and modify it. The light engine is a symbol of contained capability—power that can be seen, understood, and switched off.
+
 ## Status
 
 This is a visual hardware concept model, not a manufacturing-ready CAD design. Dimensions, mounting points, thermal design, and electronics remain to be specified.

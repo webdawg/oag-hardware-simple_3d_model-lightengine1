@@ -158,6 +158,20 @@ const globe = new THREE.Mesh(
 globe.position.set(0, 1.36, 0); scene.add(globe);
 const globeRim = new THREE.Mesh(new THREE.TorusGeometry(1.48, .018, 10, 96), new THREE.MeshBasicMaterial({ color: 0x58dff5, transparent: true, opacity: .35 }));
 globeRim.rotation.x = Math.PI / 2; globeRim.position.set(0, 1.36, 0); scene.add(globeRim);
+// Mark each true globe penetration with a dark opening and a visible port collar.
+const portRingMaterial = new THREE.MeshStandardMaterial({ color: 0x263b42, metalness: .8, roughness: .25 });
+const portHoleMaterial = new THREE.MeshBasicMaterial({ color: 0x020608 });
+for (const localTarget of escapeTargets) {
+  const localDirection = localTarget.clone().normalize();
+  const localPort = new THREE.Vector3(0, 1.36, 0).add(localDirection.clone().multiplyScalar(1.48));
+  const worldPort = object.localToWorld(localPort.clone());
+  const worldDirection = object.localToWorld(localPort.clone().add(localDirection)).sub(worldPort).normalize();
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.11, .025, 10, 32), portRingMaterial);
+  ring.position.copy(worldPort); ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), worldDirection); scene.add(ring);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(.075, .075, .025, 24), portHoleMaterial);
+  hole.position.copy(worldPort).add(worldDirection.clone().multiplyScalar(.012));
+  hole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), worldDirection); scene.add(hole);
+}
 
 const floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshStandardMaterial({ color: 0x081014, roughness: 1 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = -.12; scene.add(floor);

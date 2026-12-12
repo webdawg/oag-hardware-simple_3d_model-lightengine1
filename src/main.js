@@ -1,6 +1,13 @@
 import * as THREE from 'https://unpkg.com/three@0.165.0/build/three.module.js';
 import { OrbitControls } from 'https://unpkg.com/three@0.165.0/examples/jsm/controls/OrbitControls.js';
 
+// Seeded randomness keeps the art reproducible while removing the mechanical loop.
+let randomSeed = 0x41c0ffee;
+function rand() {
+  randomSeed = (randomSeed * 1664525 + 1013904223) >>> 0;
+  return randomSeed / 0x100000000;
+}
+
 const host = document.querySelector('#scene');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
@@ -123,7 +130,8 @@ const bounceUnits = [];
 for (let i = 0; i < 24; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.012, 7, 7), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .9, depthTest: false }));
   unit.visible = false; object.add(unit);
-  bounceUnits.push({ unit, stream: i % finCount, phase: i / 24, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: outputEndpoints[i % outputEndpoints.length].clone() });
+  const stream = Math.floor(rand() * finCount);
+  bounceUnits.push({ unit, stream, phase: rand(), travelTime: .65 + rand() * .5, age: 0, state: 'stream', origin: new THREE.Vector3(), velocity: new THREE.Vector3(), escape: true, target: outputEndpoints[Math.floor(rand() * outputEndpoints.length)].clone() });
 }
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.014, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .95, depthTest: false }));
@@ -280,7 +288,7 @@ function animate(now) {
     particle.unit.visible = true;
     if (particle.state === 'stream') {
       particle.age += delta * (.45 + visualFlow * 1.8);
-      const t = Math.min(particle.age / bounceInterval, 1);
+      const t = Math.min(particle.age / (bounceInterval * particle.travelTime), 1);
       const radial = particle.stream * Math.PI * 2 / finCount;
       const jitterX = Math.sin(laserTime * 17 + index * 1.7) * .006;
       const jitterZ = Math.cos(laserTime * 13 + index * 2.1) * .006;
@@ -289,12 +297,14 @@ function animate(now) {
         particle.state = 'bounce'; particle.age = 0;
         particle.origin.copy(particle.unit.position);
         const radial = particle.stream * Math.PI * 2 / finCount;
-        const direction = index % 2 ? 1 : -1;
-        // Deflect tangentially from the exact fin it touched, rather than passing through it.
+        const deflection = radial + (rand() - .5) * 1.1;
+        const speed = .32 + rand() * .5;
+        particle.travelTime = .65 + rand() * .5;
+        // Randomized tangential deflection makes each fin impact distinct.
         particle.velocity.set(
-          -Math.sin(radial) * direction * (.42 + (index % 3) * .12) + Math.cos(radial) * .16,
-          .28 + (index % 4) * .08,
-          Math.cos(radial) * direction * (.42 + (index % 3) * .12) + Math.sin(radial) * .16,
+          Math.cos(deflection) * speed,
+          .18 + rand() * .4,
+          Math.sin(deflection) * speed,
         );
       }
     } else {

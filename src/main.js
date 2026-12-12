@@ -117,25 +117,45 @@ limb([.13, 2.02, .04], [.38, 1.76, .04]);
 limb([-.09, 1.64, .04], [-.14, 1.28, .04]);
 limb([.09, 1.64, .04], [.14, 1.28, .04]);
 
-// The "spinny thing": a wheel with flat fins floating around the metal figure.
+// A frisbee-like wheel: a flat disc spins around its vertical axle.
 const rotor = new THREE.Group();
 rotor.position.y = 1.83;
 bulb.add(rotor);
-const axle = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 1.3, 16), darkMetal);
-axle.rotation.z = Math.PI / 2; rotor.add(axle);
-for (let i = 0; i < 3; i++) {
-  const blade = new THREE.Group();
-  blade.rotation.z = i * (Math.PI * 2 / 3);
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(.72, .035, .055), darkMetal);
-  arm.position.x = .36; blade.add(arm);
-  const paddle = new THREE.Mesh(new THREE.BoxGeometry(.34, .055, .2), darkMetal);
-  paddle.position.set(.7, .05, 0); paddle.rotation.z = -.35; blade.add(paddle);
-  rotor.add(blade);
+const axle = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 1.25, 16), darkMetal);
+rotor.add(axle);
+const frisbee = new THREE.Mesh(
+  new THREE.CylinderGeometry(.86, .86, .045, 64),
+  new THREE.MeshPhysicalMaterial({ color: 0x728b91, metalness: .92, roughness: .12, transparent: true, opacity: .62, emissive: 0x073b48, emissiveIntensity: 1.2 })
+);
+rotor.add(frisbee);
+for (let i = 0; i < 4; i++) {
+  const angle = i * Math.PI / 2;
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(.58, .035, .16), darkMetal);
+  fin.position.set(Math.cos(angle) * .46, .04, Math.sin(angle) * .46);
+  fin.rotation.y = -angle;
+  rotor.add(fin);
 }
-const rotorHub = new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 12), metal);
+const rotorHub = new THREE.Mesh(new THREE.SphereGeometry(.12, 20, 12), metal);
 rotor.add(rotorHub);
-const wheelRim = new THREE.Mesh(new THREE.TorusGeometry(.88, .035, 12, 64), new THREE.MeshStandardMaterial({ color: 0x4e727a, emissive: 0x0b809c, emissiveIntensity: 1.2, metalness: .7, roughness: .25 }));
+const wheelRim = new THREE.Mesh(new THREE.TorusGeometry(.86, .035, 12, 64), new THREE.MeshStandardMaterial({ color: 0x4e727a, emissive: 0x0b809c, emissiveIntensity: 1.2, metalness: .7, roughness: .25 }));
+wheelRim.rotation.x = Math.PI / 2;
 rotor.add(wheelRim);
+
+// A speculative transformed material: mirror-like, but not a claim of a real dimension portal.
+const mirrorMaterial = new THREE.MeshPhysicalMaterial({ color: 0x94efff, metalness: 1, roughness: .035, clearcoat: 1, clearcoatRoughness: .04, emissive: 0x0b5265, emissiveIntensity: 1.8 });
+const multidimensionalMirror = new THREE.Mesh(new THREE.OctahedronGeometry(.27, 2), mirrorMaterial);
+multidimensionalMirror.scale.set(1.1, .45, 1.1);
+multidimensionalMirror.position.set(0, 1.83, .28);
+bulb.add(multidimensionalMirror);
+
+// Light-flow particles make the split beams behave visually like wind through the frisbee.
+const flow = new THREE.Group();
+bulb.add(flow);
+const flowParticles = [];
+for (let i = 0; i < 18; i++) {
+  const particle = new THREE.Mesh(new THREE.SphereGeometry(.025, 8, 8), new THREE.MeshBasicMaterial({ color: 0x9af5ff, transparent: true, opacity: .8 }));
+  flow.add(particle); flowParticles.push({ mesh: particle, phase: i / 18 });
+}
 
 // A simple presentation plinth and soft shadow.
 const floor = new THREE.Mesh(new THREE.CircleGeometry(3.5, 64), new THREE.MeshStandardMaterial({ color: 0x081014, roughness: .9 }));
@@ -184,6 +204,12 @@ function animate(now) {
   const delta = Math.min((now - previous) / 1000, .05);
   previous = now;
   if (moving) {
+    const flowTime = now / 1000;
+    flowParticles.forEach(({ mesh, phase }) => {
+      const t = (flowTime * .42 + phase) % 1;
+      const side = phase < .5 ? -1 : 1;
+      mesh.position.set(side * (.08 + t * .8), 1.83 + Math.sin(t * Math.PI * 4 + phase * 8) * .11, .28 + Math.cos(t * Math.PI * 3) * .16);
+    });
     const roleSpeed = { transmitter: 3.5, receiver: 2.2, generator: 4.6, decoder: 1.5, encoder: 2.9 }[role];
     rotor.rotation.y += delta * roleSpeed;
     rotor.rotation.x += delta * .65;

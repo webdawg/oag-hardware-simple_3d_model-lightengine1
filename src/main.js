@@ -179,6 +179,7 @@ const floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshSt
 floor.rotation.x = -Math.PI / 2; floor.position.y = -.12; scene.add(floor);
 
 let moving = false;
+let locked = true;
 let discAngularVelocity = 0;
 const angleSlider = document.querySelector('#fin-angle');
 const angleValue = document.querySelector('#fin-angle-value');
@@ -223,6 +224,16 @@ modeButton.addEventListener('click', () => {
   moving = !moving;
   modeValue.textContent = moving ? 'MOVING' : 'STATIC';
 });
+const lockButton = document.querySelector('#lock');
+const lockValue = document.querySelector('#lock-value');
+lockButton.addEventListener('click', () => {
+  locked = !locked;
+  lockValue.textContent = locked ? 'LOCKED' : 'UNLOCKED';
+  if (!locked) {
+    moving = true;
+    modeValue.textContent = 'MOVING';
+  }
+});
 const savedView = localStorage.getItem('oag-lightengine-view');
 if (savedView) {
   try {
@@ -260,6 +271,7 @@ function animate(now) {
   previous = now;
   // Laser streams are always active, whether the disc is stopped or spinning.
   const laserTime = now / 1000;
+  const streamTime = laserTime * (locked ? 1 : 4);
   const flowFactor = lightPower / 100;
   bounceUnits.forEach((particle, index) => {
     // The visual energy stream remains active even at zero torque; flow power only controls force.
@@ -300,18 +312,19 @@ function animate(now) {
     }
   });
   fiberUnits.forEach(({ unit, phase }) => {
-    const t = (laserTime * (.22 + lightPower / 500) + phase) % 1;
+    const t = (streamTime * (.22 + lightPower / 500) + phase) % 1;
     unit.position.copy(fiberCurve.getPoint(t));
   });
   lightUnits.forEach(({ unit, phase, stream }) => {
     // Units travel one-way along the shaft, over each corresponding fin.
-    const t = (laserTime * (.2 + lightPower / 420) + phase) % 1;
+    const t = (streamTime * (.2 + lightPower / 420) + phase) % 1;
     const radial = stream * Math.PI * 2 / finCount;
     unit.position.set(Math.cos(radial) * .76 + Math.sin(laserTime * 16 + phase * 10) * .006, 2.18 - t * 1.6 + Math.cos(laserTime * 14 + phase * 8) * .006, Math.sin(radial) * .76 + Math.sin(laserTime * 12 + phase * 9) * .006);
   });
-  if (moving && lightPower > 0) {
-    // Only active laser power applies torque to the fins.
-    discAngularVelocity = Math.min(8, discAngularVelocity + delta * (lightPower / 100) * 4);
+  if (!locked && moving && lightPower > 0) {
+    // Unlocking removes the safety lock: energy adds continuing torque.
+    // The cap keeps the browser visualization numerically stable.
+    discAngularVelocity = Math.min(30, discAngularVelocity + delta * (lightPower / 100) * 4);
   } else {
     discAngularVelocity = Math.max(0, discAngularVelocity - delta * 1.8);
   }

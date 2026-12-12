@@ -67,7 +67,7 @@ The current browser prototype represents this concept visually:
 - laser-power/fin-torque control;
 - static and moving rotor modes.
 
-The current rotation control is a visual approximation. It does not yet perform per-unit collision detection, calculate momentum, or use measured material properties.
+The current rotation control is a visual approximation. It does not yet perform per-unit collision detection, calculate momentum, or use measured material properties. A locked state prevents torque and uses the normal stream rate; unlocking accelerates the streams and allows continuing torque toward a visually asymptotic high-speed state, with a numerical cap for browser stability.
 
 ## Future implementation parameters
 

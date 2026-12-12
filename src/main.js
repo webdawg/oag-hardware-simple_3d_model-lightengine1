@@ -64,10 +64,20 @@ for (let i = 0; i < finCount; i++) {
   fin.rotation.set(0, radial + finAngle, finZAngle);
   disc.add(fin); finMeshes.push({ fin, radial });
 }
+// One stationary laser stream per fin, all parallel to the shaft.
+const streamMaterial = new THREE.MeshBasicMaterial({ color: 0x55eaff, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false });
+for (let i = 0; i < finCount; i++) {
+  const radial = i * Math.PI * 2 / finCount;
+  const stream = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 2.5, 12), streamMaterial);
+  stream.position.set(Math.cos(radial) * .76, 1.36, Math.sin(radial) * .76);
+  object.add(stream);
+}
 
-// Stylized laser streams stay parallel to the shaft and pass through the fin plane.
+// Stylized laser packets remain available as a conceptual detail, but the streams are stationary.
+
 const lightFlow = new THREE.Group();
 object.add(lightFlow);
+lightFlow.visible = false;
 const lightUnits = [];
 for (let i = 0; i < 72; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.007, 6, 6), new THREE.MeshBasicMaterial({ color: 0x8cf4ff, transparent: true, opacity: .78 }));
@@ -88,6 +98,7 @@ object.add(fiberCore);
 const fiberUnits = [];
 for (let i = 0; i < 30; i++) {
   const unit = new THREE.Mesh(new THREE.SphereGeometry(.008, 6, 6), new THREE.MeshBasicMaterial({ color: 0xc0faff }));
+  unit.visible = false;
   object.add(unit); fiberUnits.push({ unit, phase: i / 30 });
 }
 fiberUnits.forEach(({ unit, phase }) => unit.position.copy(fiberCurve.getPoint(phase)));

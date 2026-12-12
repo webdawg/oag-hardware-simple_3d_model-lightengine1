@@ -53,11 +53,12 @@ const finMaterial = new THREE.MeshStandardMaterial({ color: 0x45636b, metalness:
 const finMeshes = [];
 const finCount = 6;
 let finAngle = THREE.MathUtils.degToRad(45);
+let finZAngle = THREE.MathUtils.degToRad(45);
 for (let i = 0; i < finCount; i++) {
   const radial = i * Math.PI * 2 / finCount;
   const fin = new THREE.Mesh(new THREE.BoxGeometry(.3, .075, .045), finMaterial);
   fin.position.set(Math.cos(radial) * .76, Math.sin(radial) * .76, .08);
-  fin.rotation.z = radial + finAngle;
+  fin.rotation.set(finZAngle, 0, radial + finAngle);
   disc.add(fin); finMeshes.push({ fin, radial });
 }
 
@@ -79,7 +80,14 @@ const angleValue = document.querySelector('#fin-angle-value');
 angleSlider.addEventListener('input', () => {
   finAngle = THREE.MathUtils.degToRad(Number(angleSlider.value));
   angleValue.textContent = `${angleSlider.value}°`;
-  finMeshes.forEach(({ fin, radial }) => { fin.rotation.z = radial + finAngle; });
+  finMeshes.forEach(({ fin, radial }) => { fin.rotation.set(finZAngle, 0, radial + finAngle); });
+});
+const zAngleSlider = document.querySelector('#fin-z-angle');
+const zAngleValue = document.querySelector('#fin-z-angle-value');
+zAngleSlider.addEventListener('input', () => {
+  finZAngle = THREE.MathUtils.degToRad(Number(zAngleSlider.value));
+  zAngleValue.textContent = `${zAngleSlider.value}°`;
+  finMeshes.forEach(({ fin, radial }) => { fin.rotation.set(finZAngle, 0, radial + finAngle); });
 });
 const modeButton = document.querySelector('#mode');
 const modeValue = document.querySelector('#mode-value');

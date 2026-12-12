@@ -30,13 +30,14 @@ const discMaterial = new THREE.MeshPhysicalMaterial({
   color: 0xbcefff, metalness: 1, roughness: .1, clearcoat: 1,
   clearcoatRoughness: .04, emissive: 0x087b92, emissiveIntensity: 1.6,
 });
+// The pin runs away from the viewer, behind the disc, along the viewing axis.
 const pin = new THREE.Mesh(new THREE.CylinderGeometry(.075, .1, 1.35, 32), pinMaterial);
-pin.position.y = .62; object.add(pin);
+pin.rotation.x = Math.PI / 2; pin.position.set(0, 1.36, -.42); object.add(pin);
 const pinFoot = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, .08, 32), pinMaterial);
-pinFoot.position.y = -.06; object.add(pinFoot);
+pinFoot.rotation.x = Math.PI / 2; pinFoot.position.set(0, 1.36, -1.1); object.add(pinFoot);
 
 const disc = new THREE.Group();
-disc.position.set(0, 1.36, 0);
+disc.position.set(0, 1.36, .28);
 object.add(disc);
 const coin = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .14, 96), discMaterial);
 coin.rotation.x = Math.PI / 2;
@@ -46,6 +47,15 @@ disc.add(rim);
 // A single inset mark makes rotation readable without adding fins or mechanisms.
 const mark = new THREE.Mesh(new THREE.BoxGeometry(.08, .32, .012), new THREE.MeshBasicMaterial({ color: 0x79edff }));
 mark.position.set(.25, .13, .075); disc.add(mark);
+
+// The pin and disc sit inside a single glass globe.
+const globe = new THREE.Mesh(
+  new THREE.SphereGeometry(1.48, 64, 40),
+  new THREE.MeshPhysicalMaterial({ color: 0x9eeeff, transmission: .9, thickness: .12, roughness: .08, transparent: true, opacity: .2, side: THREE.DoubleSide })
+);
+globe.position.set(0, 1.36, 0); scene.add(globe);
+const globeRim = new THREE.Mesh(new THREE.TorusGeometry(1.48, .018, 10, 96), new THREE.MeshBasicMaterial({ color: 0x58dff5, transparent: true, opacity: .35 }));
+globeRim.rotation.x = Math.PI / 2; globeRim.position.set(0, 1.36, 0); scene.add(globeRim);
 
 const floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshStandardMaterial({ color: 0x081014, roughness: 1 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = -.12; scene.add(floor);

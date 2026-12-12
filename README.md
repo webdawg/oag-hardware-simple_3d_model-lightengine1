@@ -1,8 +1,8 @@
 # OAG Hardware Simple 3D Model — Light Engine 1
 
-A minimal browser-based 3D art study: one thin metal pin supporting one solid metal disc. Nothing else is part of the model.
+A minimal browser-based 3D art study: one solid metal disc spinning face-on, with its thin pin extending away behind it, all enclosed inside a glass globe.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode rotates the disc; static mode keeps it still. This is an art concept, not a claim of a working communications, energy, or dimensional device.
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. This is an art concept, not a claim of a working communications, energy, or dimensional device.
 
 ## Run locally
 

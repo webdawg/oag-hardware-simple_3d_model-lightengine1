@@ -1,8 +1,8 @@
 # OAG Hardware Simple 3D Model — Light Engine 1
 
-A minimal browser-based 3D art study: an upright glass globe containing a level solid metal disc with six adjustable turbine fins. The disc remains perpendicular to its vertical pin and spins on top like a top. The top is pulled 45° toward the viewer/fourth wall, opposite a pushed-away lean, with its post directed toward the ground. Dense, tiny photon-like light units form continuous river-like streams entering through a hollow-core fiber and traveling in one direction. They strike the prominent outer fins, leave on different outbound paths, and deliver forward impulses to the disc; more light units produce faster spin. Each fin has adjustable radial angle and Z-axis curve/pitch.
+A minimal browser-based 3D art study: an upright glass globe containing a level solid metal disc with six adjustable turbine fins. The disc remains perpendicular to its vertical pin and spins on top like a top. The top is pulled 45° toward the viewer/fourth wall, opposite a pushed-away lean, with its post directed toward the ground. The model now uses always-on laser streams entering through a hollow-core fiber and traveling in one direction. The laser streams continue whether the disc is stopped or spinning. They strike the prominent outer fins and leave on different outbound paths; laser power applies torque, so more power produces faster spin. Each fin has adjustable radial angle and Z-axis curve/pitch.
 
-The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. The light units and bounce paths are an artistic visualization—photon-like moving units with one-way travel and fin-collision impulses, but intentionally undefined—not a literal claim about fundamental photon mechanics. This is not a claim of a working communications, energy, or dimensional device.
+The prototype is intentionally dependency-light: it uses Three.js from a CDN and runs as a static site. The default is static/frozen for inspection. Moving mode spins the round disc in front of the viewer; the pin stays behind it along the viewing axis. The laser paths and fin impacts are an artistic visualization. The laser streams are always active; only their applied torque is adjustable. This is not a claim of a working communications, energy, or dimensional device. This is not a claim of a working communications, energy, or dimensional device.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Open <http://localhost:8080>.
 - Right-drag to pan
 - Use the **Turbine fin angle** slider to adjust the outer radial fin angle; it starts at 45°
 - Use the **Fin Z curve** slider to adjust the fins’ out-of-plane Z-axis pitch; it starts at 45°
-- Use the **Light flow units** slider to add light and control rotation; it starts at 0% (frozen), and higher light flow spins faster
+- Use the **Laser power / fin torque** slider to control fin torque; it starts at 0% (disc frozen), while the laser streams continue moving
 - The hollow-core fiber and bright moving units are a conceptual visualization; they are not established fundamental particles
 - Use the **Disc** button to switch between moving and static
 - Orbit/zoom the model, then use **Set current view** to save that placement in this browser

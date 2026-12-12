@@ -170,24 +170,25 @@ function animate(now) {
   requestAnimationFrame(animate);
   const delta = Math.min((now - previous) / 1000, .05);
   previous = now;
+  // Laser streams are always active, whether the disc is stopped or spinning.
+  const laserTime = now / 1000;
+  fiberUnits.forEach(({ unit, phase }) => {
+    const t = (laserTime * (.22 + lightPower / 500) + phase) % 1;
+    unit.position.copy(fiberCurve.getPoint(t));
+  });
+  lightUnits.forEach(({ unit, phase, lane }) => {
+    // Each laser packet travels left-to-right, then exits on a new path.
+    const t = (laserTime * (.2 + lightPower / 420) + phase) % 1;
+    if (t < .5) {
+      unit.position.set(-1.02 + t * 2.04, 1.36 + lane + Math.sin(t * 18 + phase * 9) * .08, .48);
+    } else {
+      const bounce = (t - .5) * 2;
+      unit.position.set(.02 + bounce * .92, 1.36 + lane + Math.sin(bounce * 11 + phase * 7) * (.16 + lane), .48);
+    }
+  });
   if (moving && lightPower > 0) {
-    // One-way light units deliver forward impulses when they strike the fins.
-    // More units means more impulses, which increases angular velocity.
+    // Only active laser power applies torque to the fins.
     discAngularVelocity = Math.min(8, discAngularVelocity + delta * (lightPower / 100) * 4);
-    fiberUnits.forEach(({ unit, phase }) => {
-      const t = (now / 1000 * (.12 + lightPower / 500) + phase) % 1;
-      unit.position.copy(fiberCurve.getPoint(t));
-    });
-    lightUnits.forEach(({ unit, phase, lane }) => {
-      // Every unit travels left-to-right; after the fin field it exits on a new path.
-      const t = (now / 1000 * (.16 + lightPower / 420) + phase) % 1;
-      if (t < .5) {
-        unit.position.set(-1.02 + t * 2.04, 1.36 + lane + Math.sin(t * 18 + phase * 9) * .08, .48);
-      } else {
-        const bounce = (t - .5) * 2;
-        unit.position.set(.02 + bounce * .92, 1.36 + lane + Math.sin(bounce * 11 + phase * 7) * (.16 + lane), .48);
-      }
-    });
   } else {
     discAngularVelocity = Math.max(0, discAngularVelocity - delta * 1.8);
   }
